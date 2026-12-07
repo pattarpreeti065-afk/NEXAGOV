@@ -1,0 +1,6 @@
+{
+  "name": "NEXAGOV — Digital Governance Platform",
+  "description": "Scan, analyze and improve government websites for GIGW 3.0 compliance, WCAG 2.1 AA accessibility, Indian-language readiness, and citizen experience.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

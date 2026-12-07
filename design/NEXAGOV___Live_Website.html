@@ -1,0 +1,2212 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXAGOV — Digital Governance Platform</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="9d2c68ff71183f23===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent-cyan': '#00B4D8',
+        'accent-violet': '#6D28D9',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'sidebar-bg': '#0A1E54',
+        'sidebar-surface': '#142E73',
+        'on-sidebar': '#FFFFFF',
+        'on-sidebar-muted': '#B6C4FF',
+        'light-primary': '#002E92',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1A45B8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#515C89',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCE1FF',
+        'light-on-secondary-container': '#222E58',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F5F7FF',
+        'light-on-background': '#1A1B22',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#DAD9E3',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F2FD',
+        'light-surface-container': '#EEEDF7',
+        'light-surface-container-high': '#E8E7F1',
+        'light-surface-container-highest': '#E2E1EC',
+        'light-on-surface': '#1A1B22',
+        'light-surface-variant': '#E0E1F2',
+        'light-on-surface-variant': '#444653',
+        'light-outline': '#747685',
+        'light-outline-variant': '#C4C5D6',
+        'light-inverse-surface': '#1A1B22',
+        'light-inverse-on-surface': '#F1F0FA',
+        'light-inverse-primary': '#B6C4FF',
+        'light-shadow': '#001550',
+        'light-scrim': '#000B29',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['80px', { lineHeight: '88px', letterSpacing: '-2px', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-md': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'drawer-slide': '240ms',
+        'netflix-intro': '1400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'drawer-slide': '0ms',
+        'netflix-intro': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'drawer-slide': 'cubic-bezier(0.2, 0, 0, 1)',
+        'netflix-intro': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    @keyframes netflixZoom {
+      0% { transform: scale(0.75); opacity: 0; }
+      35% { transform: scale(1.06); opacity: 1; }
+      75% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(1.18); opacity: 0; }
+    }
+    @keyframes letterReveal {
+      0% { letter-spacing: 0.35em; opacity: 0; transform: translateY(8px); }
+      40% { letter-spacing: 0.14em; opacity: 1; transform: translateY(0); }
+      100% { letter-spacing: 0.14em; opacity: 1; transform: translateY(0); }
+    }
+    .animate-netflix-logo {
+      animation: netflixZoom 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .animate-netflix-text {
+      animation: letterReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    .nexa-canvas {
+      background-color: #EAF3FF;
+      background-image:
+        radial-gradient(ellipse 70% 55% at 88% 8%, rgba(8, 123, 255, 0.34) 0%, rgba(112, 71, 255, 0.20) 45%, transparent 75%),
+        radial-gradient(ellipse 55% 45% at 15% 85%, rgba(0, 212, 255, 0.22) 0%, transparent 70%),
+        linear-gradient(rgba(8, 123, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(8, 123, 255, 0.045) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+    }
+    .nexa-sidebar {
+      background: linear-gradient(180deg, #07152F 0%, #0B2D65 100%);
+      box-shadow: 4px 0 32px rgba(7, 21, 47, 0.35);
+    }
+    .nexa-topbar {
+      background: linear-gradient(90deg, rgba(7, 21, 47, 0.94) 0%, rgba(11, 45, 101, 0.90) 60%, rgba(7, 21, 47, 0.94) 100%);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(0, 212, 255, 0.28);
+      box-shadow: 0 4px 24px rgba(8, 123, 255, 0.16);
+    }
+    .nexa-nav-active {
+      background: linear-gradient(135deg, #005CE6 0%, #2457F5 55%, #5D35F5 100%);
+      box-shadow: 0 0 20px rgba(8, 123, 255, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(0, 212, 255, 0.55);
+    }
+    .nexa-glass-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.88) 0%, rgba(234, 243, 255, 0.78) 100%);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(8, 123, 255, 0.30);
+      box-shadow: 0 8px 28px rgba(8, 123, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+    .nexa-glass-card:hover {
+      box-shadow: 0 12px 34px rgba(8, 123, 255, 0.22), 0 0 18px rgba(0, 212, 255, 0.18);
+    }
+    .nexa-navy-panel {
+      background: linear-gradient(135deg, #07152F 0%, #0B2D65 65%, #16245E 100%);
+      border: 1px solid rgba(0, 212, 255, 0.35);
+      box-shadow: 0 12px 36px rgba(7, 21, 47, 0.30), 0 0 24px rgba(8, 123, 255, 0.20);
+    }
+    .nexa-btn-glow {
+      background-image: linear-gradient(135deg, #005CE6 0%, #2457F5 55%, #5D35F5 100%);
+      box-shadow: 0 8px 24px rgba(8, 123, 255, 0.45), 0 0 16px rgba(0, 212, 255, 0.32);
+    }
+    .nexa-btn-glow:hover {
+      box-shadow: 0 10px 30px rgba(8, 123, 255, 0.65), 0 0 22px rgba(0, 212, 255, 0.50);
+    }
+    .nexa-icon-glow {
+      background: linear-gradient(135deg, rgba(8, 123, 255, 0.18) 0%, rgba(0, 212, 255, 0.24) 100%);
+      border: 1px solid rgba(8, 123, 255, 0.35);
+      box-shadow: 0 0 14px rgba(0, 212, 255, 0.25);
+    }
+    .nexa-topright-wash {
+      background:
+        radial-gradient(ellipse 78% 105% at 90% 10%, rgba(7, 21, 47, 0.96) 0%, rgba(11, 45, 101, 0.84) 32%, rgba(36, 87, 245, 0.56) 56%, rgba(112, 71, 255, 0.34) 76%, transparent 100%);
+    }
+    .nexa-hero-feather {
+      -webkit-mask-image: radial-gradient(ellipse 86% 86% at 60% 50%, #000 44%, rgba(0,0,0,0.65) 72%, transparent 98%);
+      mask-image: radial-gradient(ellipse 86% 86% at 60% 50%, #000 44%, rgba(0,0,0,0.65) 72%, transparent 98%);
+    }
+.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    .nexa-canvas {
+      background-color: #EAF3FF;
+      background-image:
+        radial-gradient(ellipse 70% 55% at 88% 8%, rgba(8, 123, 255, 0.34) 0%, rgba(112, 71, 255, 0.20) 45%, transparent 75%),
+        radial-gradient(ellipse 55% 45% at 15% 85%, rgba(0, 212, 255, 0.22) 0%, transparent 70%),
+        linear-gradient(rgba(8, 123, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(8, 123, 255, 0.045) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+    }
+    .nexa-sidebar { background: linear-gradient(180deg, #07152F 0%, #0B2D65 100%); box-shadow: 4px 0 32px rgba(7, 21, 47, 0.35); }
+    .nexa-topbar { background: linear-gradient(90deg, rgba(7, 21, 47, 0.94) 0%, rgba(11, 45, 101, 0.90) 60%, rgba(7, 21, 47, 0.94) 100%); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(0, 212, 255, 0.28); box-shadow: 0 4px 24px rgba(8, 123, 255, 0.16); }
+    .nexa-nav-active { background: linear-gradient(135deg, #005CE6 0%, #2457F5 55%, #5D35F5 100%); box-shadow: 0 0 20px rgba(8, 123, 255, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.25); border: 1px solid rgba(0, 212, 255, 0.55); }
+    .nexa-glass-card { background: linear-gradient(145deg, rgba(255, 255, 255, 0.88) 0%, rgba(234, 243, 255, 0.78) 100%); backdrop-filter: blur(16px); border: 1px solid rgba(8, 123, 255, 0.30); box-shadow: 0 8px 28px rgba(8, 123, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9); }
+    .nexa-navy-panel { background: linear-gradient(135deg, #07152F 0%, #0B2D65 65%, #16245E 100%); border: 1px solid rgba(0, 212, 255, 0.35); box-shadow: 0 12px 36px rgba(7, 21, 47, 0.30), 0 0 24px rgba(8, 123, 255, 0.20); }
+    .nexa-btn-glow { background-image: linear-gradient(135deg, #005CE6 0%, #2457F5 55%, #5D35F5 100%); box-shadow: 0 8px 24px rgba(8, 123, 255, 0.45), 0 0 16px rgba(0, 212, 255, 0.32); }
+    .nexa-icon-glow { background: linear-gradient(135deg, rgba(8, 123, 255, 0.18) 0%, rgba(0, 212, 255, 0.24) 100%); border: 1px solid rgba(8, 123, 255, 0.35); box-shadow: 0 0 14px rgba(0, 212, 255, 0.25); }
+    .nexa-topright-wash { background: radial-gradient(ellipse 62% 94% at 94% 12%, rgba(7, 21, 47, 0.96) 0%, rgba(11, 45, 101, 0.84) 32%, rgba(36, 87, 245, 0.56) 56%, rgba(112, 71, 255, 0.34) 76%, transparent 100%); }
+    .nexa-hero-feather { -webkit-mask-image: radial-gradient(ellipse 84% 84% at 58% 50%, #000 42%, rgba(0,0,0,0.62) 72%, transparent 98%); mask-image: radial-gradient(ellipse 84% 84% at 58% 50%, #000 42%, rgba(0,0,0,0.62) 72%, transparent 98%); }
+.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    .nexa-canvas {
+      background-color: #EAF3FF;
+      background-image:
+        radial-gradient(ellipse 70% 55% at 88% 8%, rgba(8, 123, 255, 0.34) 0%, rgba(112, 71, 255, 0.20) 45%, transparent 75%),
+        radial-gradient(ellipse 55% 45% at 15% 85%, rgba(0, 212, 255, 0.22) 0%, transparent 70%),
+        linear-gradient(rgba(8, 123, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(8, 123, 255, 0.045) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+    }
+    .nexa-sidebar { background: linear-gradient(180deg, #07152F 0%, #0B2D65 100%); box-shadow: 4px 0 32px rgba(7, 21, 47, 0.35); }
+    .nexa-topbar { background: linear-gradient(90deg, rgba(7, 21, 47, 0.94) 0%, rgba(11, 45, 101, 0.90) 60%, rgba(7, 21, 47, 0.94) 100%); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(0, 212, 255, 0.28); box-shadow: 0 4px 24px rgba(8, 123, 255, 0.16); }
+    .nexa-nav-active { background: linear-gradient(135deg, #005CE6 0%, #2457F5 55%, #5D35F5 100%); box-shadow: 0 0 20px rgba(8, 123, 255, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.25); border: 1px solid rgba(0, 212, 255, 0.55); }
+    .nexa-glass-card { background: linear-gradient(145deg, rgba(255, 255, 255, 0.88) 0%, rgba(234, 243, 255, 0.78) 100%); backdrop-filter: blur(16px); border: 1px solid rgba(8, 123, 255, 0.30); box-shadow: 0 8px 28px rgba(8, 123, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9); }
+    .nexa-navy-panel { background: linear-gradient(135deg, #07152F 0%, #0B2D65 65%, #16245E 100%); border: 1px solid rgba(0, 212, 255, 0.35); box-shadow: 0 12px 36px rgba(7, 21, 47, 0.30), 0 0 24px rgba(8, 123, 255, 0.20); }
+    .nexa-btn-glow { background-image: linear-gradient(135deg, #005CE6 0%, #2457F5 55%, #5D35F5 100%); box-shadow: 0 8px 24px rgba(8, 123, 255, 0.45), 0 0 16px rgba(0, 212, 255, 0.32); }
+    .nexa-icon-glow { background: linear-gradient(135deg, rgba(8, 123, 255, 0.18) 0%, rgba(0, 212, 255, 0.24) 100%); border: 1px solid rgba(8, 123, 255, 0.35); box-shadow: 0 0 14px rgba(0, 212, 255, 0.25); }
+    .nexa-topright-wash { background: radial-gradient(ellipse 78% 105% at 90% 10%, rgba(7, 21, 47, 0.96) 0%, rgba(11, 45, 101, 0.84) 32%, rgba(36, 87, 245, 0.56) 56%, rgba(112, 71, 255, 0.34) 76%, transparent 100%); }
+    .nexa-hero-feather { -webkit-mask-image: radial-gradient(ellipse 84% 84% at 58% 50%, #000 44%, rgba(0,0,0,0.65) 72%, transparent 98%); mask-image: radial-gradient(ellipse 84% 84% at 58% 50%, #000 44%, rgba(0,0,0,0.65) 72%, transparent 98%); }
+.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    .nexa-canvas {
+      background-color: #EAF3FF;
+      background-image:
+        radial-gradient(ellipse 70% 55% at 88% 8%, rgba(8, 123, 255, 0.34) 0%, rgba(112, 71, 255, 0.20) 45%, transparent 75%),
+        radial-gradient(ellipse 55% 45% at 15% 85%, rgba(0, 212, 255, 0.22) 0%, transparent 70%),
+        linear-gradient(rgba(8, 123, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(8, 123, 255, 0.045) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+    }
+    .nexa-sidebar { background: linear-gradient(180deg, #07152F 0%, #0B2D65 100%); box-shadow: 4px 0 32px rgba(7, 21, 47, 0.35); }
+    .nexa-topbar { background: linear-gradient(90deg, rgba(7, 21, 47, 0.94) 0%, rgba(11, 45, 101, 0.90) 60%, rgba(7, 21, 47, 0.94) 100%); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(0, 212, 255, 0.28); box-shadow: 0 4px 24px rgba(8, 123, 255, 0.16); }
+    .nexa-nav-active { background: linear-gradient(135deg, #005CE6 0%, #2457F5 55%, #5D35F5 100%); box-shadow: 0 0 20px rgba(8, 123, 255, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.25); border: 1px solid rgba(0, 212, 255, 0.55); }
+    .nexa-glass-card { background: linear-gradient(145deg, rgba(255, 255, 255, 0.88) 0%, rgba(234, 243, 255, 0.78) 100%); backdrop-filter: blur(16px); border: 1px solid rgba(8, 123, 255, 0.30); box-shadow: 0 8px 28px rgba(8, 123, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9); }
+    .nexa-navy-panel { background: linear-gradient(135deg, #07152F 0%, #0B2D65 65%, #16245E 100%); border: 1px solid rgba(0, 212, 255, 0.35); box-shadow: 0 12px 36px rgba(7, 21, 47, 0.30), 0 0 24px rgba(8, 123, 255, 0.20); }
+    .nexa-btn-glow { background-image: linear-gradient(135deg, #005CE6 0%, #2457F5 55%, #5D35F5 100%); box-shadow: 0 8px 24px rgba(8, 123, 255, 0.45), 0 0 16px rgba(0, 212, 255, 0.32); }
+    .nexa-topright-wash { background: radial-gradient(ellipse 62% 94% at 94% 12%, rgba(7, 21, 47, 0.96) 0%, rgba(11, 45, 101, 0.84) 32%, rgba(36, 87, 245, 0.56) 56%, rgba(112, 71, 255, 0.34) 76%, transparent 100%); }
+    .nexa-hero-feather { -webkit-mask-image: radial-gradient(ellipse 84% 84% at 58% 50%, #000 42%, rgba(0,0,0,0.62) 72%, transparent 98%); mask-image: radial-gradient(ellipse 84% 84% at 58% 50%, #000 42%, rgba(0,0,0,0.62) 72%, transparent 98%); }
+.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    .nexa-canvas {
+      background-color: #EAF3FF;
+      background-image:
+        radial-gradient(ellipse 70% 55% at 88% 8%, rgba(8, 123, 255, 0.34) 0%, rgba(112, 71, 255, 0.20) 45%, transparent 75%),
+        radial-gradient(ellipse 55% 45% at 15% 85%, rgba(0, 212, 255, 0.22) 0%, transparent 70%),
+        linear-gradient(rgba(8, 123, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(8, 123, 255, 0.045) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+    }
+    .nexa-sidebar { background: linear-gradient(180deg, #07152F 0%, #0B2D65 100%); box-shadow: 4px 0 32px rgba(7, 21, 47, 0.35); }
+    .nexa-topbar { background: linear-gradient(90deg, rgba(7, 21, 47, 0.94) 0%, rgba(11, 45, 101, 0.90) 60%, rgba(7, 21, 47, 0.94) 100%); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(0, 212, 255, 0.28); box-shadow: 0 4px 24px rgba(8, 123, 255, 0.16); }
+    .nexa-nav-active { background: linear-gradient(135deg, #005CE6 0%, #2457F5 55%, #5D35F5 100%); box-shadow: 0 0 20px rgba(8, 123, 255, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.25); border: 1px solid rgba(0, 212, 255, 0.55); }
+    .nexa-glass-card { background: linear-gradient(145deg, rgba(255, 255, 255, 0.88) 0%, rgba(234, 243, 255, 0.78) 100%); backdrop-filter: blur(16px); border: 1px solid rgba(8, 123, 255, 0.30); box-shadow: 0 8px 28px rgba(8, 123, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9); }
+    .nexa-navy-panel { background: linear-gradient(135deg, #07152F 0%, #0B2D65 65%, #16245E 100%); border: 1px solid rgba(0, 212, 255, 0.45); box-shadow: 0 12px 36px rgba(7, 21, 47, 0.30), 0 0 24px rgba(8, 123, 255, 0.25); }
+    .nexa-btn-glow { background-image: linear-gradient(135deg, #005CE6 0%, #2457F5 55%, #5D35F5 100%); box-shadow: 0 8px 24px rgba(8, 123, 255, 0.45), 0 0 16px rgba(0, 212, 255, 0.32); }
+    .nexa-sim-active { background: linear-gradient(145deg, rgba(234, 243, 255, 0.95) 0%, rgba(220, 225, 255, 0.9) 100%); border: 2px solid #087BFF; box-shadow: 0 0 22px rgba(8, 123, 255, 0.30), 0 0 10px rgba(0, 212, 255, 0.25); }
+    .nexa-topright-wash { background: radial-gradient(ellipse 62% 94% at 94% 12%, rgba(7, 21, 47, 0.96) 0%, rgba(11, 45, 101, 0.84) 32%, rgba(36, 87, 245, 0.56) 56%, rgba(112, 71, 255, 0.34) 76%, transparent 100%); }
+    .nexa-hero-feather { -webkit-mask-image: radial-gradient(ellipse 84% 84% at 58% 50%, #000 42%, rgba(0,0,0,0.62) 72%, transparent 98%); mask-image: radial-gradient(ellipse 84% 84% at 58% 50%, #000 42%, rgba(0,0,0,0.62) 72%, transparent 98%); }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+<section id="page-home" data-page="home" class="nexa-page">
+<div class="min-h-screen flex flex-col justify-between bg-sidebar-bg">
+
+    <!-- Top Navigation + Hero Section -->
+    <div class="relative overflow-hidden bg-sidebar-bg text-on-sidebar flex-1 flex flex-col justify-between">
+      <!-- Background Parliament Image -->
+      <div class="absolute inset-0">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBt1VXUXQIivCX1ZnUM3VJp3e_cWcFS5HYgblQwBuTpkPJZpYmZWiqRoeAGobvu2uBSEEUBcL0dVnDPDnVagavgRttKZSlmKfvrNlUHWWFWqUGR8Gaf3-7Tmwk3LVApefTfJMkB5InugpIo51tZR8BJck9IMPH99wriT-ssMAIxB0MfRECeS6xVIDNr-rvSAcB4CPBxAmSLEtY6cn43uObPmvHx8cKBQGYMQ0hJEbHkCap1c2tRZqsFrRk" alt="Indian Parliament House with national flag" class="w-full h-full object-cover object-right opacity-85" data-stitch-original-src="5cda9ca37eb6e3ba===../../images/hero_parliament.jpg">
+        <div class="absolute inset-0 bg-gradient-to-r from-sidebar-bg via-sidebar-bg/90 to-transparent"></div>
+      </div>
+
+      <!-- Top Header Bar -->
+      <header class="relative z-20 w-full max-w-7xl mx-auto px-page-margin pt-gutter-lg pb-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md rounded-full bg-light-surface-container-lowest/95 backdrop-blur-md px-gutter-lg py-3 border border-light-outline-variant shadow-sm">
+          <!-- Brand Mark (original N logo only) -->
+          <a href="#home" onclick="event.preventDefault(); nexaGo(&#39;home&#39;)" aria-label="NEXAGOV Home" class="flex items-center">
+            <svg viewBox="0 0 40 40" class="w-9 h-9" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="nexagov-n-left-nav" x1="6" y1="6" x2="26" y2="34" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#00D4FF"></stop>
+                  <stop offset="100%" stop-color="#1D4ED8"></stop>
+                </linearGradient>
+                <linearGradient id="nexagov-n-right-nav" x1="26" y1="6" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#2563EB"></stop>
+                  <stop offset="100%" stop-color="#7C3AED"></stop>
+                </linearGradient>
+              </defs>
+              <path d="M9 32V11.5C9 9.5 11.4 8.6 12.7 10.1L27.5 29.9C28.8 31.4 31 30.5 31 28.5V8" stroke="url(#nexagov-n-right-nav)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M9 32V11.5C9 9.5 11.4 8.6 12.7 10.1L22 22.5" stroke="url(#nexagov-n-left-nav)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </a>
+
+          <!-- Center Navigation Links -->
+          <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-sm">
+            <a href="#home" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+              <span data-design-text-token="label-md">Home</span>
+            </a>
+            <a href="#about" class="px-gutter-md py-2 rounded-full text-light-on-surface-variant hover:text-light-primary font-label text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">About</span>
+            </a>
+            <a href="#features" class="px-gutter-md py-2 rounded-full text-light-on-surface-variant hover:text-light-primary font-label text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Features</span>
+            </a>
+            <a href="#impact" class="px-gutter-md py-2 rounded-full text-light-on-surface-variant hover:text-light-primary font-label text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Impact</span>
+            </a>
+            <a href="#contact" class="px-gutter-md py-2 rounded-full text-light-on-surface-variant hover:text-light-primary font-label text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Contact</span>
+            </a>
+          </nav>
+
+          <!-- Get Started CTA -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="launchNexagovIntro(&#39;dashboard&#39;, &#39;Enter Dashboard&#39;)" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Get Started</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Hero Content -->
+      <main id="home" class="relative z-10 w-full max-w-7xl mx-auto px-page-margin py-section my-auto">
+        <div class="max-w-2xl flex flex-col items-start gap-gutter-lg">
+          <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-1.5 rounded-full bg-sidebar-surface/90 border border-on-sidebar-muted/30">
+            <span class="material-symbols-outlined text-accent-cyan text-title-md" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-sidebar">GIGW Compliance Platform</span>
+          </div>
+
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-xl" class="font-display text-display-xl text-on-sidebar text-balance tracking-tight">
+            NEXA<span class="text-accent-cyan">GOV</span>
+          </h1>
+
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-sidebar-muted text-pretty max-w-prose">
+            Scan, analyze and improve your government website for better accessibility, compliance and citizen experience.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-gutter-lg pt-gutter-sm">
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="launchNexagovIntro(&#39;website-scanner&#39;, &#39;Enter Website Assessment&#39;)" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-lg hover:bg-light-primary border border-accent-cyan/40 shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">play_circle</span>
+              <span data-design-text-token="label-lg">Start Assessment</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Footer Strip -->
+    <footer id="contact" class="bg-sidebar-bg text-on-sidebar-muted py-gutter-md border-t border-sidebar-surface">
+      <div class="max-w-7xl mx-auto px-page-margin flex flex-wrap items-center justify-between gap-gutter-md">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm">NEXAGOV Digital Governance Intelligence</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm">GIGW 3.0 &amp; WCAG 2.1 AA Ready</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Netflix-style Launch Intro Overlay -->
+  <div id="netflix-intro-overlay" class="hidden fixed inset-0 z-50 bg-light-inverse-surface flex flex-col items-center justify-center gap-gutter-lg px-gutter-lg" role="dialog" aria-modal="true" aria-label="Launching NEXAGOV">
+    <div id="netflix-logo-stage" class="flex flex-col items-center gap-gutter-md">
+      <div class="w-24 h-24 rounded-xl bg-light-primary flex items-center justify-center shadow-2xl border border-accent-cyan/40">
+        <svg viewBox="0 0 36 36" class="w-16 h-16" fill="none" aria-hidden="true">
+          <path d="M7 28V8L16.5 22.5V8H21V28L11.5 13.5V28H7Z" fill="#FFFFFF"></path>
+          <path d="M21 8L29 20V28H24.5V19L21 13.5V8Z" fill="#00B4D8"></path>
+        </svg>
+      </div>
+      <div id="netflix-wordmark" class="flex flex-col items-center gap-gutter-xs">
+        <span data-design-text-token="display-lg" class="font-display text-display-lg text-light-inverse-on-surface tracking-widest">NEXAGOV</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-accent-cyan">DIGITAL GOVERNANCE INTELLIGENCE</span>
+      </div>
+    </div>
+
+    <a id="netflix-enter-link" href="#dashboard" onclick="event.preventDefault(); nexaGo(&#39;dashboard&#39;)" class="mt-gutter-md inline-flex items-center gap-gutter-sm px-gutter-lg py-2.5 rounded-full bg-sidebar-surface text-on-sidebar font-label text-label-md hover:bg-light-primary transition-colors duration-state-change">
+      <span id="netflix-enter-label" data-design-text-token="label-md">Enter Dashboard</span>
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+    </a>
+  </div>
+</section>
+<section id="page-dashboard" data-page="dashboard" class="nexa-page hidden">
+<div class="min-h-screen flex nexa-canvas relative overflow-x-hidden">
+
+    <!-- Pull-Out Navigation Side Panel -->
+    <dialog id="mobile-nav-drawer-dashboard" aria-label="Application Navigation" class="m-0 h-full max-h-none w-72 nexa-sidebar text-[#FFFFFF] p-gutter-lg border-r border-[#00D4FF]/25 backdrop:bg-[#07152F]/60">
+      <div class="min-h-full flex flex-col justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between pb-gutter-md border-b border-[#00D4FF]/20">
+            <div class="flex items-center gap-gutter-sm">
+              <div class="p-1.5 rounded-xl bg-[#087BFF]/15 border border-[#00D4FF]/40 shadow-[0_0_18px_rgba(0,212,255,0.35)]">
+                <svg viewBox="0 0 40 40" class="w-8 h-8 shrink-0" fill="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="nexagov-n-l-db" x1="6" y1="6" x2="26" y2="34" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#00D4FF"></stop><stop offset="100%" stop-color="#087BFF"></stop></linearGradient>
+                    <linearGradient id="nexagov-n-r-db" x1="26" y1="6" x2="34" y2="34" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#087BFF"></stop><stop offset="100%" stop-color="#7047FF"></stop></linearGradient>
+                  </defs>
+                  <path d="M9 32V11.5C9 9.5 11.4 8.6 12.7 10.1L27.5 29.9C28.8 31.4 31 30.5 31 28.5V8" stroke="url(#nexagov-n-r-db)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <path d="M9 32V11.5C9 9.5 11.4 8.6 12.7 10.1L22 22.5" stroke="url(#nexagov-n-l-db)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </div>
+              <div class="flex flex-col">
+                <span data-design-text-token="title-lg" class="font-headline text-title-lg text-[#FFFFFF] leading-none tracking-tight">NEXAGOV</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-[#00D4FF]">Governance Intelligence</span>
+              </div>
+            </div>
+            <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer-dashboard&#39;).close()" aria-label="Close navigation" class="w-8 h-8 rounded-full flex items-center justify-center text-[#EAF3FF] hover:bg-[#0B2D65]">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+            </button>
+          </div>
+          <nav aria-label="Application navigation" class="flex flex-col gap-gutter-xs">
+            <a href="#website-scanner" onclick="event.preventDefault(); nexaGo(&#39;website-scanner&#39;)" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-[#EAF3FF]/85 hover:bg-[#087BFF]/20 hover:text-[#FFFFFF] font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-[#FFFFFF]" aria-hidden="true">radar</span>
+              <span data-design-text-token="label-lg">Website Assessment</span>
+            </a>
+            <a href="#ai-intelligence" onclick="event.preventDefault(); nexaGo(&#39;ai-intelligence&#39;)" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-[#EAF3FF]/85 hover:bg-[#087BFF]/20 hover:text-[#FFFFFF] font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-[#FFFFFF]" aria-hidden="true">psychology</span>
+              <span data-design-text-token="label-lg">AI Intelligence</span>
+            </a>
+            <a href="#auto-fix-studio" onclick="event.preventDefault(); nexaGo(&#39;auto-fix-studio&#39;)" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-[#EAF3FF]/85 hover:bg-[#087BFF]/20 hover:text-[#FFFFFF] font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-[#FFFFFF]" aria-hidden="true">code</span>
+              <span data-design-text-token="label-lg">Auto-Fix Studio</span>
+            </a>
+            <a href="#citizen-experience-lab" onclick="event.preventDefault(); nexaGo(&#39;citizen-experience-lab&#39;)" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-[#EAF3FF]/85 hover:bg-[#087BFF]/20 hover:text-[#FFFFFF] font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-[#FFFFFF]" aria-hidden="true">accessibility_new</span>
+              <span data-design-text-token="label-lg">Citizen Experience Lab</span>
+            </a>
+            <a href="#reports-verification" onclick="event.preventDefault(); nexaGo(&#39;reports-verification&#39;)" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-[#EAF3FF]/85 hover:bg-[#087BFF]/20 hover:text-[#FFFFFF] font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-[#FFFFFF]" aria-hidden="true">description</span>
+              <span data-design-text-token="label-lg">Reports &amp; Verification</span>
+            </a>
+            <a href="#dashboard" onclick="event.preventDefault(); nexaGo(&#39;dashboard&#39;)" class="nexa-nav-active flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-[#FFFFFF] font-label text-label-lg">
+              <span class="material-symbols-outlined text-title-md text-[#00D4FF]" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-lg">Dashboard</span>
+            </a>
+
+            <div class="border-t border-[#00D4FF]/20 my-gutter-sm"></div>
+
+            <button type="button" onclick="showToast(&#39;System settings are configured for GIGW 3.0 &amp; WCAG 2.1 AA.&#39;)" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-[#EAF3FF]/85 hover:bg-[#087BFF]/20 hover:text-[#FFFFFF] font-label text-label-lg transition-colors duration-state-change text-left">
+              <span class="material-symbols-outlined text-title-md text-[#FFFFFF]" aria-hidden="true">settings</span>
+              <span data-design-text-token="label-lg">Settings</span>
+            </button>
+            <button type="button" onclick="showToast(&#39;NIC &amp; GIGW Compliance Helpdesk is available 24/7.&#39;)" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-[#EAF3FF]/85 hover:bg-[#087BFF]/20 hover:text-[#FFFFFF] font-label text-label-lg transition-colors duration-state-change text-left">
+              <span class="material-symbols-outlined text-title-md text-[#FFFFFF]" aria-hidden="true">help</span>
+              <span data-design-text-token="label-lg">Help &amp; Support</span>
+            </button>
+          </nav>
+        </div>
+
+        <footer class="pt-gutter-md border-t border-[#00D4FF]/20 flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[#00D4FF] text-title-md" aria-hidden="true">account_balance</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-[#EAF3FF]/90">Powered by GIGW Standards</span>
+        </footer>
+      </div>
+    </dialog>
+
+    <!-- Left-Edge Pull Handle for Side Panel -->
+    <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer-dashboard&#39;).showModal()" aria-label="Pull out navigation panel" class="fixed left-0 top-1/2 -translate-y-1/2 z-30 flex items-center justify-center w-6 h-16 rounded-r-xl nexa-sidebar border border-l-0 border-[#00D4FF]/45 text-[#00D4FF] shadow-[4px_0_20px_rgba(0,212,255,0.28)] hover:w-7 transition-all">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+    </button>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0 relative">
+      <!-- Top-Right Uploaded Blue-Violet Light-Wave Background Artwork -->
+      <div class="pointer-events-none absolute top-0 right-0 w-full h-[400px] overflow-hidden z-0" aria-hidden="true">
+        <div class="absolute inset-0" style="background-image: url(&#39;https://lh3.googleusercontent.com/aida/ALJJyrB2Wv3DgDMdbu0h-O74JKZ7tRRHg-c7Og6SgUz3KiD_6J_algfMJ8Wo3L36A4FH6aU2LuYDZHsnxNN4CDZ57JZp-bTbu6HiGp_2_iCagDcyasBWOXmpRU1r-Nm1TeDyjTHAUTInXKMVrvGlnrECpz5YgEIPSpn8_yej5TKjz3zz2AJ7a5hT87cXFMzZAcVI_fTlPxabr1TCi_gnqalttez-iPHoEv7YU679sSKs-gGTXcKib8GnYZ66Kufy&#39;); background-size: cover; background-position: right center; background-repeat: no-repeat; -webkit-mask-image: radial-gradient(ellipse 72% 94% at 88% 18%, rgba(0,0,0,1) 28%, rgba(0,0,0,0.82) 50%, rgba(0,0,0,0.18) 72%, rgba(0,0,0,0) 94%); mask-image: radial-gradient(ellipse 72% 94% at 88% 18%, rgba(0,0,0,1) 28%, rgba(0,0,0,0.82) 50%, rgba(0,0,0,0.18) 72%, rgba(0,0,0,0) 94%);" data-stitch-original-style="15481e13a076f2cf===../../uploads/neon-ribbons-across-deep-space-41e1a6.png"></div>
+      </div>
+
+      <!-- Premium Translucent Navy Top Navigation -->
+      <header class="relative z-20 nexa-topbar px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer-dashboard&#39;).showModal()" aria-label="Open navigation panel" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#0B2D65] border border-[#00D4FF]/40 text-[#FFFFFF] hover:shadow-[0_0_16px_rgba(0,212,255,0.45)] transition-shadow">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-[#00D4FF]">NEXAGOV / Dashboard</span>
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-[#FFFFFF]">Governance Overview</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <label class="hidden md:flex relative w-72 items-center">
+            <span class="material-symbols-outlined text-[#00D4FF] absolute left-3.5 text-title-md" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search portals, reports, guidelines..." class="w-full rounded-full border border-[#087BFF]/45 bg-[#07152F]/75 pl-10 pr-gutter-md py-2 font-body text-body-md text-[#FFFFFF] placeholder:text-[#EAF3FF]/60 focus:border-[#00D4FF] focus:ring-2 focus:ring-[#00D4FF]/50 shadow-[0_0_14px_rgba(8,123,255,0.2)]">
+          </label>
+          <button type="button" aria-label="Notifications" onclick="showToast(&#39;3 new GIGW compliance audits completed today.&#39;)" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#0B2D65]/90 border border-[#00D4FF]/40 text-[#FFFFFF] hover:shadow-[0_0_16px_rgba(0,212,255,0.45)]">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-[#00D4FF] shadow-[0_0_8px_#00D4FF]"></span>
+          </button>
+          <div class="flex items-center gap-gutter-sm px-gutter-md py-1.5 rounded-full bg-[#0B2D65]/90 border border-[#00D4FF]/40 shadow-[0_0_16px_rgba(8,123,255,0.25)]">
+            <div class="w-7 h-7 rounded-full nexa-btn-glow text-[#FFFFFF] flex items-center justify-center font-label text-label-sm">
+              <span data-design-text-token="label-sm">A</span>
+            </div>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-[#FFFFFF]">Admin</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Dashboard Content -->
+      <main class="relative z-10 flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-md max-w-6xl mx-auto w-full">
+
+        <!-- Deep Navy Illuminated Hero Banner + Uploaded Light-Wave & Parliament Diagram -->
+        <section class="nexa-navy-panel rounded-xl p-gutter-lg grid grid-cols-1 lg:grid-cols-12 items-center gap-gutter-lg relative overflow-hidden">
+          <div class="pointer-events-none absolute inset-0 z-0" style="background-image: linear-gradient(90deg, rgba(7,21,47,0.72) 0%, rgba(7,21,47,0.28) 46%, rgba(7,21,47,0) 76%), url(&#39;https://lh3.googleusercontent.com/aida/ALJJyrCkoO_tJ7KOjOkJmbLQf6kCWGjQoEqJZqRLiVW7RqegnPDdjGts3DdsHmAYo6N6kW7rEtKw_7WMamRkRLZLi8Soa6-ABlAYDdoSsKRdIAplCpFy4g_HrFAaHlIIWcE_8_SoyA7JuPfCy5bIp7yldKufu0PxDx1dAsfPQUNtYWqbL0vM-VcVV6rBl4h_k7zDCLCpwZCHNI2b9mKoJx6k7ugRmS6qF2r2DeIqsyWMJQmiUgKsPQAsGPGQQQ&#39;); background-size: cover; background-position: right center; background-repeat: no-repeat;" aria-hidden="true" data-stitch-original-style="50aed87e5ad36164===../../images/banner_scanner.png"></div>
+          <div class="lg:col-span-8 flex flex-col items-start gap-gutter-sm relative z-10">
+            <span data-design-text-token="label-md" class="px-gutter-md py-1 rounded-full bg-[#087BFF]/25 border border-[#00D4FF]/50 text-[#00D4FF] font-label text-label-md">AI-Powered Digital Governance</span>
+            <h1 data-design-text-token="display-md" class="font-display text-display-md text-[#FFFFFF]">
+              Dashboard
+            </h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-[#EAF3FF]/95 text-pretty">
+              Monitor GIGW 3.0 compliance, citizen accessibility, and AI-powered remediation across all government portals.
+            </p>
+            <a href="#website-scanner" onclick="event.preventDefault(); nexaGo(&#39;website-scanner&#39;)" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="mt-gutter-xs inline-flex items-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-primary nexa-btn-glow text-[#FFFFFF] font-label text-label-lg transition-all duration-state-change">
+              <span data-design-text-token="label-lg">Quick Start Assessment</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="lg:col-span-4 flex items-start justify-end self-start relative z-10 min-h-[150px]">
+            <div class="flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-[#07152F]/90 border border-[#00D4FF]/60 shadow-[0_0_16px_rgba(0,212,255,0.45)]">
+              <span class="material-symbols-outlined text-[#00D4FF] text-title-md" aria-hidden="true">verified</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-[#FFFFFF]">GIGW 3.0 Certified</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4 Glassmorphic Glowing Metric Cards -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <article onclick="nexaGo(&#39;reports-verification&#39;)" class="cursor-pointer nexa-glass-card rounded-xl p-gutter-md flex items-center gap-gutter-md">
+            <div class="w-12 h-12 rounded-full nexa-icon-glow text-[#002E92] flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">verified</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-[#0B2D65]">Overall GIGW Score</span>
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-[#07152F]">92.4%</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">↑ +3.2% monthly</span>
+            </div>
+          </article>
+
+          <article onclick="nexaGo(&#39;website-scanner&#39;)" class="cursor-pointer nexa-glass-card rounded-xl p-gutter-md flex items-center gap-gutter-md">
+            <div class="w-12 h-12 rounded-full nexa-icon-glow text-[#002E92] flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">public</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-[#0B2D65]">Websites Scanned</span>
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-[#07152F]">24</span>
+              <span data-design-text-token="label-sm" class="font-label text-[11px] leading-4 whitespace-nowrap text-success">↑ +12% active portals</span>
+            </div>
+          </article>
+
+          <article onclick="nexaGo(&#39;citizen-experience-lab&#39;)" class="cursor-pointer nexa-glass-card rounded-xl p-gutter-md flex items-center gap-gutter-md">
+            <div class="w-12 h-12 rounded-full nexa-icon-glow text-[#002E92] flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">task_alt</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-[#0B2D65]">Passed Checks</span>
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-[#07152F]">1,428</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">94.4% pass rate</span>
+            </div>
+          </article>
+
+          <article onclick="nexaGo(&#39;auto-fix-studio&#39;)" class="cursor-pointer nexa-glass-card rounded-xl p-gutter-md flex items-center gap-gutter-md">
+            <div class="w-12 h-12 rounded-full bg-light-error-container border border-light-error/30 text-light-error flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">warning</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-[#0B2D65]">Issues Detected</span>
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-[#07152F]">84</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-error">↓ -5% pending fixes</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Middle Row: Luminous Compliance Analytics + Accessibility Breakdown -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-stretch">
+          <article onclick="nexaGo(&#39;ai-intelligence&#39;)" class="cursor-pointer lg:col-span-7 nexa-glass-card rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-[#07152F]">Compliance Analytics</h2>
+              <div class="flex items-center gap-gutter-md">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-[#002E92]">● Your Score</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-[#7047FF]">● Target (90%)</span>
+              </div>
+            </div>
+            <div class="w-full h-36">
+              <svg viewBox="0 0 600 140" class="w-full h-full overflow-visible" aria-label="Compliance Analytics Chart">
+                <defs>
+                  <linearGradient id="dash-glow-area" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#087BFF" stop-opacity="0.34"></stop><stop offset="100%" stop-color="#00D4FF" stop-opacity="0.02"></stop></linearGradient>
+                  <linearGradient id="dash-glow-line" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#087BFF"></stop><stop offset="50%" stop-color="#00D4FF"></stop><stop offset="100%" stop-color="#7047FF"></stop></linearGradient>
+                </defs>
+                <line x1="30" y1="20" x2="570" y2="20" stroke="#B6C4FF" stroke-width="1"></line>
+                <line x1="30" y1="55" x2="570" y2="55" stroke="#B6C4FF" stroke-width="1"></line>
+                <line x1="30" y1="90" x2="570" y2="90" stroke="#B6C4FF" stroke-width="1"></line>
+                <line x1="30" y1="38" x2="570" y2="38" stroke="#7047FF" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.65"></line>
+                <path d="M50,95 C140,86 190,72 240,66 C320,56 365,50 410,45 C470,38 520,30 555,24 L555,120 L50,120 Z" fill="url(#dash-glow-area)"></path>
+                <path d="M50,95 C140,86 190,72 240,66 C320,56 365,50 410,45 C470,38 520,30 555,24" fill="none" stroke="url(#dash-glow-line)" stroke-width="3.5" stroke-linecap="round"></path>
+                <circle cx="50" cy="95" r="4.5" fill="#087BFF"></circle>
+                <circle cx="240" cy="66" r="4.5" fill="#00D4FF"></circle>
+                <circle cx="410" cy="45" r="4.5" fill="#087BFF"></circle>
+                <circle cx="555" cy="24" r="6" fill="#00D4FF" stroke="#07152F" stroke-width="2.5"></circle>
+                <rect x="506" y="0" width="64" height="20" rx="10" fill="#07152F"></rect>
+                <text x="538" y="14" text-anchor="middle" fill="#00D4FF" font-size="11" font-weight="700" font-family="Inter, sans-serif">92.4%</text>
+              </svg>
+            </div>
+            <div class="flex items-center justify-between px-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-[#0B2D65]">Week 1</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-[#0B2D65]">Week 2</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-[#0B2D65]">Week 3</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-[#0B2D65]">Week 4</span>
+            </div>
+          </article>
+
+          <!-- Accessibility Score Breakdown -->
+          <article onclick="nexaGo(&#39;citizen-experience-lab&#39;)" class="cursor-pointer lg:col-span-5 nexa-glass-card rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-[#07152F]">Accessibility Breakdown</h2>
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between"><span data-design-text-token="label-md" class="font-label text-label-md text-[#07152F]">Perceivable</span><span data-design-text-token="label-md" class="font-label text-label-md text-[#002E92]">96%</span></div>
+                <div class="h-2.5 rounded-full bg-[#DCE1FF] overflow-hidden"><div class="h-full w-[96%] rounded-full bg-gradient-to-r from-[#087BFF] to-[#00D4FF]"></div></div>
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between"><span data-design-text-token="label-md" class="font-label text-label-md text-[#07152F]">Operable</span><span data-design-text-token="label-md" class="font-label text-label-md text-[#002E92]">93%</span></div>
+                <div class="h-2.5 rounded-full bg-[#DCE1FF] overflow-hidden"><div class="h-full w-[93%] rounded-full bg-gradient-to-r from-[#00D4FF] to-[#087BFF]"></div></div>
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between"><span data-design-text-token="label-md" class="font-label text-label-md text-[#07152F]">Understandable</span><span data-design-text-token="label-md" class="font-label text-label-md text-[#002E92]">94%</span></div>
+                <div class="h-2.5 rounded-full bg-[#DCE1FF] overflow-hidden"><div class="h-full w-[94%] rounded-full bg-gradient-to-r from-[#087BFF] to-[#7047FF]"></div></div>
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between"><span data-design-text-token="label-md" class="font-label text-label-md text-[#07152F]">Robust</span><span data-design-text-token="label-md" class="font-label text-label-md text-[#002E92]">91%</span></div>
+                <div class="h-2.5 rounded-full bg-[#DCE1FF] overflow-hidden"><div class="h-full w-[91%] rounded-full bg-gradient-to-r from-[#15803D] to-[#00D4FF]"></div></div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Bottom Row: Indian-Language Accessibility + Recent Scans -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-stretch">
+          <article onclick="nexaGo(&#39;ai-intelligence&#39;)" class="cursor-pointer lg:col-span-5 nexa-glass-card rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-[#07152F]">Indian-Language Accessibility</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-gutter-sm">
+              <div class="p-gutter-sm rounded-lg bg-[#FFFFFF]/80 border border-[#087BFF]/25 flex flex-col"><span data-design-text-token="label-sm" class="font-label text-label-sm whitespace-nowrap text-[#07152F]">Hindi (हिन्दी)</span><span data-design-text-token="title-md" class="font-title text-title-md text-success">96%</span></div>
+              <div class="p-gutter-sm rounded-lg bg-[#FFFFFF]/80 border border-[#087BFF]/25 flex flex-col"><span data-design-text-token="label-sm" class="font-label text-label-sm whitespace-nowrap text-[#07152F]">Tamil (தமிழ்)</span><span data-design-text-token="title-md" class="font-title text-title-md text-success">92%</span></div>
+              <div class="p-gutter-sm rounded-lg bg-[#FFFFFF]/80 border border-[#087BFF]/25 flex flex-col"><span data-design-text-token="label-sm" class="font-label text-label-sm whitespace-nowrap text-[#07152F]">Bengali (বাংলা)</span><span data-design-text-token="title-md" class="font-title text-title-md text-warning">89%</span></div>
+              <div class="p-gutter-sm rounded-lg bg-[#FFFFFF]/80 border border-[#087BFF]/25 flex flex-col"><span data-design-text-token="label-sm" class="font-label text-label-sm whitespace-nowrap text-[#07152F]">Marathi (मराठी)</span><span data-design-text-token="title-md" class="font-title text-title-md text-success">94%</span></div>
+              <div class="p-gutter-sm rounded-lg bg-[#FFFFFF]/80 border border-[#087BFF]/25 flex flex-col"><span data-design-text-token="label-sm" class="font-label text-label-sm whitespace-nowrap text-[#07152F]">Telugu (తెలుగు)</span><span data-design-text-token="title-md" class="font-title text-title-md text-success">91%</span></div>
+              <div class="p-gutter-sm rounded-lg bg-[#07152F] border border-[#00D4FF]/45 flex flex-col"><span data-design-text-token="label-sm" class="font-label text-label-sm whitespace-nowrap text-[#FFFFFF]">22 Scheduled</span><span data-design-text-token="title-md" class="font-title text-title-md text-[#00D4FF]">Active</span></div>
+            </div>
+          </article>
+
+          <article class="lg:col-span-7 nexa-glass-card rounded-xl p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-[#07152F]">Recent Website Scans</h2>
+              <a href="#reports-verification" onclick="event.preventDefault(); nexaGo(&#39;reports-verification&#39;)" class="font-label text-label-md text-[#002E92] hover:underline"><span data-design-text-token="label-md">View All →</span></a>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <a href="#website-scanner" onclick="event.preventDefault(); nexaGo(&#39;website-scanner&#39;)" class="flex items-center justify-between p-gutter-sm rounded-lg bg-[#FFFFFF]/85 border border-[#087BFF]/20 hover:border-[#087BFF]/60 transition-colors">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-[#002E92]">https://india.gov.in</span>
+                <div class="flex items-center gap-gutter-md">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-[#07152F]">94%</span>
+                  <span data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Compliant</span>
+                </div>
+              </a>
+              <a href="#website-scanner" onclick="event.preventDefault(); nexaGo(&#39;website-scanner&#39;)" class="flex items-center justify-between p-gutter-sm rounded-lg bg-[#FFFFFF]/85 border border-[#087BFF]/20 hover:border-[#087BFF]/60 transition-colors">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-[#002E92]">https://digitalindia.gov.in</span>
+                <div class="flex items-center gap-gutter-md">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-[#07152F]">87%</span>
+                  <span data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Needs Review</span>
+                </div>
+              </a>
+              <a href="#website-scanner" onclick="event.preventDefault(); nexaGo(&#39;website-scanner&#39;)" class="flex items-center justify-between p-gutter-sm rounded-lg bg-[#FFFFFF]/85 border border-[#087BFF]/20 hover:border-[#087BFF]/60 transition-colors">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-[#002E92]">https://mygov.in</span>
+                <div class="flex items-center gap-gutter-md">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-[#07152F]">96%</span>
+                  <span data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Compliant</span>
+                </div>
+              </a>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="app-toast-dashboard" class="hidden fixed bottom-6 right-6 z-50 px-gutter-lg py-3 rounded-xl nexa-navy-panel text-[#FFFFFF] font-label text-label-md"></div>
+</section>
+<section id="page-website-scanner" data-page="website-scanner" class="nexa-page hidden">
+<div class="min-h-screen flex nexa-canvas relative overflow-x-hidden">
+
+    <!-- Pull-Out Navigation Side Panel -->
+    <dialog id="mobile-nav-drawer-website-scanner" aria-label="Application Navigation" class="m-0 h-full max-h-none w-72 nexa-sidebar text-[#FFFFFF] p-gutter-lg border-r border-[#00D4FF]/25 backdrop:bg-[#07152F]/60">
+      <div class="min-h-full flex flex-col justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between pb-gutter-md border-b border-[#00D4FF]/20">
+            <div class="flex items-center gap-gutter-sm">
+              <div class="p-1.5 rounded-xl bg-[#087BFF]/15 border border-[#00D4FF]/40 shadow-[0_0_18px_rgba(0,212,255,0.35)]">
+                <svg viewBox="0 0 40 40" class="w-8 h-8 shrink-0" fill="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="nexagov-n-l-ws" x1="6" y1="6" x2="26" y2="34" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#00D4FF"></stop><stop offset="100%" stop-color="#087BFF"></stop></linearGradient>
+                    <linearGradient id="nexagov-n-r-ws" x1="26" y1="6" x2="34" y2="34" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#087BFF"></stop><stop offset="100%" stop-color="#7047FF"></stop></linearGradient>
+                  </defs>
+                  <path d="M9 32V11.5C9 9.5 11.4 8.6 12.7 10.1L27.5 29.9C28.8 31.4 31 30.5 31 28.5V8" stroke="url(#nexagov-n-r-ws)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <path d="M9 32V11.5C9 9.5 11.4 8.6 12.7 10.1L22 22.5" stroke="url(#nexagov-n-l-ws)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </div>
+              <div class="flex flex-col">
+                <span data-design-text-token="title-lg" class="font-headline text-title-lg text-[#FFFFFF] leading-none tracking-tight">NEXAGOV</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-[#00D4FF]">Governance Intelligence</span>
+              </div>
+            </div>
+            <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer-website-scanner&#39;).close()" aria-label="Close navigation" class="w-8 h-8 rounded-full flex items-center justify-center text-[#EAF3FF] hover:bg-[#0B2D65]">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+            </button>
+          </div>
+          <nav aria-label="Application navigation" class="flex flex-col gap-gutter-xs">
+            <a href="#website-scanner" onclick="event.preventDefault(); nexaGo(&#39;website-scanner&#39;)" class="nexa-nav-active flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-[#FFFFFF] font-label text-label-lg">
+              <span class="material-symbols-outlined text-title-md text-[#00D4FF]" aria-hidden="true">radar</span>
+              <span data-design-text-token="label-lg">Website Assessment</span>
+            </a>
+            <a href="#ai-intelligence" onclick="event.preventDefault(); nexaGo(&#39;ai-intelligence&#39;)" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-[#EAF3FF]/85 hover:bg-[#087BFF]/20 hover:text-[#FFFFFF] font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-[#FFFFFF]" aria-hidden="true">psychology</span>
+              <span data-design-text-token="label-lg">AI Intelligence</span>
+            </a>
+            <a href="#auto-fix-studio" onclick="event.preventDefault(); nexaGo(&#39;auto-fix-studio&#39;)" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-[#EAF3FF]/85 hover:bg-[#087BFF]/20 hover:text-[#FFFFFF] font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-[#FFFFFF]" aria-hidden="true">code</span>
+              <span data-design-text-token="label-lg">Auto-Fix Studio</span>
+            </a>
+            <a href="#citizen-experience-lab" onclick="event.preventDefault(); nexaGo(&#39;citizen-experience-lab&#39;)" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-[#EAF3FF]/85 hover:bg-[#087BFF]/20 hover:text-[#FFFFFF] font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-[#FFFFFF]" aria-hidden="true">accessibility_new</span>
+              <span data-design-text-token="label-lg">Citizen Experience Lab</span>
+            </a>
+            <a href="#reports-verification" onclick="event.preventDefault(); nexaGo(&#39;reports-verification&#39;)" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-[#EAF3FF]/85 hover:bg-[#087BFF]/20 hover:text-[#FFFFFF] font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-[#FFFFFF]" aria-hidden="true">description</span>
+              <span data-design-text-token="label-lg">Reports &amp; Verification</span>
+            </a>
+            <a href="#dashboard" onclick="event.preventDefault(); nexaGo(&#39;dashboard&#39;)" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-[#EAF3FF]/85 hover:bg-[#087BFF]/20 hover:text-[#FFFFFF] font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-[#FFFFFF]" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-lg">Dashboard</span>
+            </a>
+
+            <div class="border-t border-[#00D4FF]/20 my-gutter-sm"></div>
+
+            <button type="button" onclick="showToast(&#39;Assessment engine configured for GIGW 3.0 &amp; WCAG 2.1 AA.&#39;)" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-[#EAF3FF]/85 hover:bg-[#087BFF]/20 hover:text-[#FFFFFF] font-label text-label-lg transition-colors duration-state-change text-left">
+              <span class="material-symbols-outlined text-title-md text-[#FFFFFF]" aria-hidden="true">settings</span>
+              <span data-design-text-token="label-lg">Settings</span>
+            </button>
+            <button type="button" onclick="showToast(&#39;NIC &amp; GIGW Compliance Helpdesk is available 24/7.&#39;)" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-[#EAF3FF]/85 hover:bg-[#087BFF]/20 hover:text-[#FFFFFF] font-label text-label-lg transition-colors duration-state-change text-left">
+              <span class="material-symbols-outlined text-title-md text-[#FFFFFF]" aria-hidden="true">help</span>
+              <span data-design-text-token="label-lg">Help &amp; Support</span>
+            </button>
+          </nav>
+        </div>
+
+        <footer class="pt-gutter-md border-t border-[#00D4FF]/20 flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[#00D4FF] text-title-md" aria-hidden="true">account_balance</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-[#EAF3FF]/90">Powered by GIGW Standards</span>
+        </footer>
+      </div>
+    </dialog>
+
+    <!-- Left-Edge Pull Handle for Side Panel -->
+    <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer-website-scanner&#39;).showModal()" aria-label="Pull out navigation panel" class="fixed left-0 top-1/2 -translate-y-1/2 z-30 flex items-center justify-center w-6 h-16 rounded-r-xl nexa-sidebar border border-l-0 border-[#00D4FF]/45 text-[#00D4FF] shadow-[4px_0_20px_rgba(0,212,255,0.28)] hover:w-7 transition-all">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+    </button>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0 relative">
+      <!-- Top-Right Uploaded Blue-Violet Light-Wave Background Artwork -->
+      <div class="pointer-events-none absolute top-0 right-0 w-full h-[400px] overflow-hidden z-0" aria-hidden="true">
+        <div class="absolute inset-0" style="background-image: url(&#39;https://lh3.googleusercontent.com/aida/ALJJyrB2Wv3DgDMdbu0h-O74JKZ7tRRHg-c7Og6SgUz3KiD_6J_algfMJ8Wo3L36A4FH6aU2LuYDZHsnxNN4CDZ57JZp-bTbu6HiGp_2_iCagDcyasBWOXmpRU1r-Nm1TeDyjTHAUTInXKMVrvGlnrECpz5YgEIPSpn8_yej5TKjz3zz2AJ7a5hT87cXFMzZAcVI_fTlPxabr1TCi_gnqalttez-iPHoEv7YU679sSKs-gGTXcKib8GnYZ66Kufy&#39;); background-size: cover; background-position: right center; background-repeat: no-repeat; -webkit-mask-image: radial-gradient(ellipse 72% 94% at 88% 18%, rgba(0,0,0,1) 28%, rgba(0,0,0,0.82) 50%, rgba(0,0,0,0.18) 72%, rgba(0,0,0,0) 94%); mask-image: radial-gradient(ellipse 72% 94% at 88% 18%, rgba(0,0,0,1) 28%, rgba(0,0,0,0.82) 50%, rgba(0,0,0,0.18) 72%, rgba(0,0,0,0) 94%);" data-stitch-original-style="15481e13a076f2cf===../../uploads/neon-ribbons-across-deep-space-41e1a6.png"></div>
+      </div>
+
+      <header class="relative z-20 nexa-topbar px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer-website-scanner&#39;).showModal()" aria-label="Open navigation panel" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#0B2D65] border border-[#00D4FF]/40 text-[#FFFFFF] hover:shadow-[0_0_16px_rgba(0,212,255,0.45)] transition-shadow">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-[#00D4FF]">NEXAGOV / Website Assessment</span>
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-[#FFFFFF]">Compliance &amp; Security Scanner</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <label class="hidden md:flex relative w-72 items-center">
+            <span class="material-symbols-outlined text-[#00D4FF] absolute left-3.5 text-title-md" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search portals, reports, guidelines..." class="w-full rounded-full border border-[#087BFF]/45 bg-[#07152F]/75 pl-10 pr-gutter-md py-2 font-body text-body-md text-[#FFFFFF] placeholder:text-[#EAF3FF]/60 focus:border-[#00D4FF] focus:ring-2 focus:ring-[#00D4FF]/50 shadow-[0_0_14px_rgba(8,123,255,0.2)]">
+          </label>
+          <a href="#dashboard" onclick="event.preventDefault(); nexaGo(&#39;dashboard&#39;)" class="hidden sm:inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded-full bg-[#0B2D65]/90 border border-[#00D4FF]/40 text-[#EAF3FF] hover:text-[#FFFFFF] hover:shadow-[0_0_16px_rgba(0,212,255,0.45)] font-label text-label-sm transition-all">
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-sm">Dashboard</span>
+          </a>
+          <button type="button" aria-label="Notifications" onclick="showToast(&#39;Scanner engine v3.4 ready.&#39;)" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#0B2D65]/90 border border-[#00D4FF]/40 text-[#FFFFFF] hover:shadow-[0_0_16px_rgba(0,212,255,0.45)]">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-[#00D4FF] shadow-[0_0_8px_#00D4FF]"></span>
+          </button>
+          <div class="flex items-center gap-gutter-sm px-gutter-md py-1.5 rounded-full bg-[#0B2D65]/90 border border-[#00D4FF]/40 shadow-[0_0_16px_rgba(8,123,255,0.25)]">
+            <div class="w-7 h-7 rounded-full nexa-btn-glow text-[#FFFFFF] flex items-center justify-center font-label text-label-sm">
+              <span data-design-text-token="label-sm">A</span>
+            </div>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-[#FFFFFF]">Admin</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Assessment Content -->
+      <main class="relative z-10 flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-md max-w-6xl mx-auto w-full">
+
+        <!-- Hero Banner + Uploaded Light-Wave & Scanner Diagram -->
+        <section class="nexa-navy-panel rounded-xl p-gutter-lg grid grid-cols-1 lg:grid-cols-12 items-center gap-gutter-lg relative overflow-hidden min-h-[190px]">
+          <div class="pointer-events-none absolute inset-0 z-0" style="background-image: linear-gradient(90deg, rgba(7,21,47,0.72) 0%, rgba(7,21,47,0.28) 46%, rgba(7,21,47,0) 76%), url(&#39;https://lh3.googleusercontent.com/aida/ALJJyrBrQ-jPTt4IpCVZfw8giKbA6g_w9hkepWFU1gor0qZoX8n3EWGhHyo4MFGhBWFaT57oTwqVUxOg62lsicbsR0fJ00_cEc1Hw1wAyMZxTd5JXC5Z7VVuBTPl5DLqpbFXbLBGaMFaCJlcYvYDU3rXZxSUU1v5bQPREccoXkrhGydy4h1Xx5h-V5WycsclEXv8CP5YF2panO4sbTqOP_UQtpy2CvaQyKzNY3zOOAv1Zm8dbrkrzm4aiozvbpps&#39;); background-size: cover; background-position: right center; background-repeat: no-repeat;" aria-hidden="true" data-stitch-original-style="a55cd257199aa750===../../images/banner_dashboard.png"></div>
+          <div class="lg:col-span-8 flex flex-col gap-gutter-sm relative z-10">
+            <h1 data-design-text-token="display-md" class="font-display text-display-md text-[#FFFFFF]">
+              Welcome to NEXAGOV
+            </h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-[#EAF3FF] text-pretty">
+              Run deep GIGW 3.0, WCAG 2.1 accessibility, Indian-language, responsive, and security audits on any portal.
+            </p>
+            <div class="flex items-center gap-gutter-md pt-gutter-xs border-b border-[#00D4FF]/25" role="tablist">
+              <button type="button" role="tab" aria-selected="true" onclick="switchMode(&#39;url&#39;, this)" class="scan-mode-tab px-gutter-md py-gutter-sm border-b-2 border-[#00D4FF] text-[#FFFFFF] font-label text-label-lg">
+                <span data-design-text-token="label-lg">Scan URL</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" onclick="switchMode(&#39;upload&#39;, this)" class="scan-mode-tab px-gutter-md py-gutter-sm border-b-2 border-transparent text-[#EAF3FF]/80 hover:text-[#FFFFFF] font-label text-label-lg">
+                <span data-design-text-token="label-lg">HTML / ZIP Upload</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Glowing Scanner Bar + Animated Progress -->
+        <section class="nexa-glass-card rounded-xl p-gutter-md flex flex-col gap-gutter-md">
+          <div id="mode-url" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-md">
+            <label class="flex-1 relative flex items-center">
+              <span class="material-symbols-outlined text-[#087BFF] absolute left-4 text-title-lg" aria-hidden="true">language</span>
+              <input id="assess-url" type="url" value="https://www.india.gov.in" placeholder="Enter website URL (e.g. https://www.india.gov.in)" class="w-full rounded-lg border border-[#087BFF]/40 bg-[#FFFFFF]/95 pl-12 pr-gutter-md py-3.5 font-mono text-mono-md text-[#07152F] placeholder:text-[#515C89] focus:border-[#00D4FF] focus:ring-2 focus:ring-[#087BFF]/40">
+            </label>
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="runScan()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-full bg-light-primary nexa-btn-glow text-[#FFFFFF] font-label text-label-lg transition-all duration-state-change shrink-0">
+              <span data-design-text-token="label-lg">Start Assessment</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+            </button>
+          </div>
+
+          <div id="mode-upload" class="hidden rounded-lg border-2 border-dashed border-[#087BFF]/50 bg-[#FFFFFF]/80 p-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-display-md text-[#087BFF]" aria-hidden="true">upload_file</span>
+              <div class="flex flex-col">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-[#07152F]">Upload HTML / ZIP Portal Archive</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-[#0B2D65]">Supports static HTML, CSS, JS, and sitemap.xml bundles up to 50 MB</span>
+              </div>
+            </div>
+            <button type="button" onclick="runScan()" class="px-gutter-lg py-2.5 rounded-full nexa-btn-glow text-[#FFFFFF] font-label text-label-md">
+              <span data-design-text-token="label-md">Select &amp; Scan Archive</span>
+            </button>
+          </div>
+
+          <!-- Luminous Progress Indicator -->
+          <div class="flex flex-col gap-gutter-xs pt-gutter-xs border-t border-[#087BFF]/20">
+            <div class="flex items-center justify-between">
+              <span id="scan-status-text" data-design-text-token="label-md" class="font-label text-label-md text-[#002E92]">Assessment Complete — 5 / 5 Diagnostic Engines Verified</span>
+              <span id="scan-pct-text" data-design-text-token="label-md" class="font-label text-label-md text-[#0F6E33]">100%</span>
+            </div>
+            <div class="h-2.5 rounded-full bg-[#DCE1FF] overflow-hidden shadow-inner">
+              <div id="scan-progress-bar" class="h-full w-full rounded-full bg-gradient-to-r from-[#00D4FF] via-[#087BFF] to-[#7047FF] shadow-[0_0_12px_rgba(0,212,255,0.65)] transition-all duration-drawer-slide"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5 Illuminated Diagnostic Check Categories -->
+        <section class="grid grid-cols-2 sm:grid-cols-5 gap-gutter-sm">
+          <article class="nexa-glass-card rounded-xl p-gutter-md flex flex-col gap-1">
+            <span class="w-9 h-9 rounded-full nexa-icon-glow text-[#002E92] flex items-center justify-center"><span class="material-symbols-outlined text-title-md" aria-hidden="true">verified_user</span></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-[#07152F]">GIGW Compliance</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">94% Passed</span>
+          </article>
+          <article class="nexa-glass-card rounded-xl p-gutter-md flex flex-col gap-1">
+            <span class="w-9 h-9 rounded-full nexa-icon-glow text-[#002E92] flex items-center justify-center"><span class="material-symbols-outlined text-title-md" aria-hidden="true">accessibility_new</span></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-[#07152F]">Accessibility</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">WCAG 2.1 AA</span>
+          </article>
+          <article class="nexa-glass-card rounded-xl p-gutter-md flex flex-col gap-1">
+            <span class="w-9 h-9 rounded-full nexa-icon-glow text-[#002E92] flex items-center justify-center"><span class="material-symbols-outlined text-title-md" aria-hidden="true">translate</span></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-[#07152F]">Indian Languages</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-warning">2 Gaps Found</span>
+          </article>
+          <article class="nexa-glass-card rounded-xl p-gutter-md flex flex-col gap-1">
+            <span class="w-9 h-9 rounded-full nexa-icon-glow text-[#002E92] flex items-center justify-center"><span class="material-symbols-outlined text-title-md" aria-hidden="true">devices</span></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-[#07152F]">Responsive Design</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">Mobile Ready</span>
+          </article>
+          <article class="nexa-glass-card rounded-xl p-gutter-md flex flex-col gap-1 col-span-2 sm:col-span-1">
+            <span class="w-9 h-9 rounded-full nexa-icon-glow text-[#002E92] flex items-center justify-center"><span class="material-symbols-outlined text-title-md" aria-hidden="true">security</span></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-[#07152F]">Security Checks</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">TLS 1.3 &amp; CSP</span>
+          </article>
+        </section>
+
+        <!-- Results Categorized by Critical, High, Medium, Low -->
+        <section class="nexa-glass-card rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-[#07152F]">Detected Issues by Severity</h2>
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <button type="button" onclick="filterSeverity(&#39;all&#39;, this)" class="sev-btn px-gutter-md py-1.5 rounded-full nexa-btn-glow text-[#FFFFFF] font-label text-label-sm"><span data-design-text-token="label-sm">All (12)</span></button>
+              <button type="button" onclick="filterSeverity(&#39;critical&#39;, this)" class="sev-btn px-gutter-md py-1.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm"><span data-design-text-token="label-sm">Critical (2)</span></button>
+              <button type="button" onclick="filterSeverity(&#39;high&#39;, this)" class="sev-btn px-gutter-md py-1.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm"><span data-design-text-token="label-sm">High (4)</span></button>
+              <button type="button" onclick="filterSeverity(&#39;medium&#39;, this)" class="sev-btn px-gutter-md py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm"><span data-design-text-token="label-sm">Medium (4)</span></button>
+              <button type="button" onclick="filterSeverity(&#39;low&#39;, this)" class="sev-btn px-gutter-md py-1.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm"><span data-design-text-token="label-sm">Low (2)</span></button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm">
+            <div data-sev="critical" class="issue-row p-gutter-md rounded-lg bg-[#FFFFFF]/90 border border-[#087BFF]/25 border-l-4 border-l-light-error flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-[#07152F]">Missing &lt;html lang&gt; Declaration</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-[#0B2D65]">Critical • Indian-Language &amp; Screen Reader</span>
+              </div>
+              <a href="#auto-fix-studio" onclick="event.preventDefault(); nexaGo(&#39;auto-fix-studio&#39;)" class="px-gutter-sm py-1 rounded-full nexa-btn-glow text-[#FFFFFF] font-label text-label-sm shrink-0"><span data-design-text-token="label-sm">Auto-Fix</span></a>
+            </div>
+
+            <div data-sev="high" class="issue-row p-gutter-md rounded-lg bg-[#FFFFFF]/90 border border-[#087BFF]/25 border-l-4 border-l-warning flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-[#07152F]">Low Contrast Secondary Navigation</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-[#0B2D65]">High • WCAG 2.1 AA 1.4.3 (3.1:1)</span>
+              </div>
+              <a href="#auto-fix-studio" onclick="event.preventDefault(); nexaGo(&#39;auto-fix-studio&#39;)" class="px-gutter-sm py-1 rounded-full nexa-btn-glow text-[#FFFFFF] font-label text-label-sm shrink-0"><span data-design-text-token="label-sm">Auto-Fix</span></a>
+            </div>
+
+            <div data-sev="medium" class="issue-row p-gutter-md rounded-lg bg-[#FFFFFF]/90 border border-[#087BFF]/25 border-l-4 border-l-[#087BFF] flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-[#07152F]">Missing Alt Text on Banner Emblem</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-[#0B2D65]">Medium • GIGW Clause 5.2.1</span>
+              </div>
+              <a href="#auto-fix-studio" onclick="event.preventDefault(); nexaGo(&#39;auto-fix-studio&#39;)" class="px-gutter-sm py-1 rounded-full nexa-btn-glow text-[#FFFFFF] font-label text-label-sm shrink-0"><span data-design-text-token="label-sm">Auto-Fix</span></a>
+            </div>
+
+            <div data-sev="low" class="issue-row p-gutter-md rounded-lg bg-[#FFFFFF]/90 border border-[#087BFF]/25 border-l-4 border-l-success flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-[#07152F]">Missing Referrer-Policy Header</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-[#0B2D65]">Low • Security Best Practice</span>
+              </div>
+              <a href="#ai-intelligence" onclick="event.preventDefault(); nexaGo(&#39;ai-intelligence&#39;)" class="px-gutter-sm py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm shrink-0"><span data-design-text-token="label-sm">Inspect</span></a>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="app-toast-website-scanner" class="hidden fixed bottom-6 right-6 z-50 px-gutter-lg py-3 rounded-xl nexa-navy-panel text-[#FFFFFF] font-label text-label-md"></div>
+</section>
+<section id="page-ai-intelligence" data-page="ai-intelligence" class="nexa-page hidden">
+<div class="min-h-screen flex nexa-canvas relative overflow-x-hidden">
+
+    <!-- Pull-Out Navigation Side Panel -->
+    <dialog id="mobile-nav-drawer-ai-intelligence" aria-label="Application Navigation" class="m-0 h-full max-h-none w-72 nexa-sidebar text-[#FFFFFF] p-gutter-lg border-r border-[#00D4FF]/25 backdrop:bg-[#07152F]/60">
+      <div class="min-h-full flex flex-col justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between pb-gutter-md border-b border-[#00D4FF]/20">
+            <div class="flex items-center gap-gutter-sm">
+              <div class="p-1.5 rounded-xl bg-[#087BFF]/15 border border-[#00D4FF]/40 shadow-[0_0_18px_rgba(0,212,255,0.35)]">
+                <svg viewBox="0 0 40 40" class="w-8 h-8 shrink-0" fill="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="nexagov-n-l-ai" x1="6" y1="6" x2="26" y2="34" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#00D4FF"></stop><stop offset="100%" stop-color="#087BFF"></stop></linearGradient>
+                    <linearGradient id="nexagov-n-r-ai" x1="26" y1="6" x2="34" y2="34" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#087BFF"></stop><stop offset="100%" stop-color="#7047FF"></stop></linearGradient>
+                  </defs>
+                  <path d="M9 32V11.5C9 9.5 11.4 8.6 12.7 10.1L27.5 29.9C28.8 31.4 31 30.5 31 28.5V8" stroke="url(#nexagov-n-r-ai)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <path d="M9 32V11.5C9 9.5 11.4 8.6 12.7 10.1L22 22.5" stroke="url(#nexagov-n-l-ai)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </div>
+              <div class="flex flex-col">
+                <span data-design-text-token="title-lg" class="font-headline text-title-lg text-[#FFFFFF] leading-none tracking-tight">NEXAGOV</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-[#00D4FF]">Governance Intelligence</span>
+              </div>
+            </div>
+            <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer-ai-intelligence&#39;).close()" aria-label="Close navigation" class="w-8 h-8 rounded-full flex items-center justify-center text-[#EAF3FF] hover:bg-[#0B2D65]">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+            </button>
+          </div>
+          <nav aria-label="Application navigation" class="flex flex-col gap-gutter-xs">
+            <a href="#website-scanner" onclick="event.preventDefault(); nexaGo(&#39;website-scanner&#39;)" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-[#EAF3FF]/85 hover:bg-[#087BFF]/20 hover:text-[#FFFFFF] font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-[#FFFFFF]" aria-hidden="true">radar</span>
+              <span data-design-text-token="label-lg">Website Assessment</span>
+            </a>
+            <a href="#ai-intelligence" onclick="event.preventDefault(); nexaGo(&#39;ai-intelligence&#39;)" class="nexa-nav-active flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-[#FFFFFF] font-label text-label-lg">
+              <span class="material-symbols-outlined text-title-md text-[#00D4FF]" aria-hidden="true">psychology</span>
+              <span data-design-text-token="label-lg">AI Intelligence</span>
+            </a>
+            <a href="#auto-fix-studio" onclick="event.preventDefault(); nexaGo(&#39;auto-fix-studio&#39;)" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-[#EAF3FF]/85 hover:bg-[#087BFF]/20 hover:text-[#FFFFFF] font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-[#FFFFFF]" aria-hidden="true">code</span>
+              <span data-design-text-token="label-lg">Auto-Fix Studio</span>
+            </a>
+            <a href="#citizen-experience-lab" onclick="event.preventDefault(); nexaGo(&#39;citizen-experience-lab&#39;)" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-[#EAF3FF]/85 hover:bg-[#087BFF]/20 hover:text-[#FFFFFF] font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-[#FFFFFF]" aria-hidden="true">accessibility_new</span>
+              <span data-design-text-token="label-lg">Citizen Experience Lab</span>
+            </a>
+            <a href="#reports-verification" onclick="event.preventDefault(); nexaGo(&#39;reports-verification&#39;)" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-[#EAF3FF]/85 hover:bg-[#087BFF]/20 hover:text-[#FFFFFF] font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-[#FFFFFF]" aria-hidden="true">description</span>
+              <span data-design-text-token="label-lg">Reports &amp; Verification</span>
+            </a>
+            <a href="#dashboard" onclick="event.preventDefault(); nexaGo(&#39;dashboard&#39;)" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-[#EAF3FF]/85 hover:bg-[#087BFF]/20 hover:text-[#FFFFFF] font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-[#FFFFFF]" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-lg">Dashboard</span>
+            </a>
+
+            <div class="border-t border-[#00D4FF]/20 my-gutter-sm"></div>
+
+            <button type="button" onclick="showToast(&#39;Gemini AI + RAG Knowledge Base synced with GIGW 3.0.&#39;)" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-[#EAF3FF]/85 hover:bg-[#087BFF]/20 hover:text-[#FFFFFF] font-label text-label-lg transition-colors duration-state-change text-left">
+              <span class="material-symbols-outlined text-title-md text-[#FFFFFF]" aria-hidden="true">settings</span>
+              <span data-design-text-token="label-lg">Settings</span>
+            </button>
+            <button type="button" onclick="showToast(&#39;NIC &amp; GIGW Compliance Helpdesk is available 24/7.&#39;)" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-[#EAF3FF]/85 hover:bg-[#087BFF]/20 hover:text-[#FFFFFF] font-label text-label-lg transition-colors duration-state-change text-left">
+              <span class="material-symbols-outlined text-title-md text-[#FFFFFF]" aria-hidden="true">help</span>
+              <span data-design-text-token="label-lg">Help &amp; Support</span>
+            </button>
+          </nav>
+        </div>
+
+        <footer class="pt-gutter-md border-t border-[#00D4FF]/20 flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[#00D4FF] text-title-md" aria-hidden="true">account_balance</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-[#EAF3FF]/90">Powered by GIGW Standards</span>
+        </footer>
+      </div>
+    </dialog>
+
+    <!-- Left-Edge Pull Handle for Side Panel -->
+    <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer-ai-intelligence&#39;).showModal()" aria-label="Pull out navigation panel" class="fixed left-0 top-1/2 -translate-y-1/2 z-30 flex items-center justify-center w-6 h-16 rounded-r-xl nexa-sidebar border border-l-0 border-[#00D4FF]/45 text-[#00D4FF] shadow-[4px_0_20px_rgba(0,212,255,0.28)] hover:w-7 transition-all">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+    </button>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0 relative">
+      <!-- Top-Right Uploaded Blue-Violet Light-Wave Background Artwork -->
+      <div class="pointer-events-none absolute top-0 right-0 w-full h-[420px] overflow-hidden z-0" aria-hidden="true">
+        <div class="absolute inset-0" style="background-image: url(&#39;https://lh3.googleusercontent.com/aida/ALJJyrB2Wv3DgDMdbu0h-O74JKZ7tRRHg-c7Og6SgUz3KiD_6J_algfMJ8Wo3L36A4FH6aU2LuYDZHsnxNN4CDZ57JZp-bTbu6HiGp_2_iCagDcyasBWOXmpRU1r-Nm1TeDyjTHAUTInXKMVrvGlnrECpz5YgEIPSpn8_yej5TKjz3zz2AJ7a5hT87cXFMzZAcVI_fTlPxabr1TCi_gnqalttez-iPHoEv7YU679sSKs-gGTXcKib8GnYZ66Kufy&#39;); background-size: cover; background-position: right center; background-repeat: no-repeat; -webkit-mask-image: radial-gradient(ellipse 84% 96% at 86% 20%, rgba(0,0,0,1) 35%, rgba(0,0,0,0.88) 58%, rgba(0,0,0,0.28) 80%, rgba(0,0,0,0) 100%); mask-image: radial-gradient(ellipse 84% 96% at 86% 20%, rgba(0,0,0,1) 35%, rgba(0,0,0,0.88) 58%, rgba(0,0,0,0.28) 80%, rgba(0,0,0,0) 100%);" data-stitch-original-style="15481e13a076f2cf===../../uploads/neon-ribbons-across-deep-space-41e1a6.png"></div>
+      </div>
+
+      <header class="relative z-20 nexa-topbar px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer-ai-intelligence&#39;).showModal()" aria-label="Open navigation panel" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#0B2D65] border border-[#00D4FF]/40 text-[#FFFFFF] hover:shadow-[0_0_16px_rgba(0,212,255,0.45)] transition-shadow">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-[#00D4FF]">NEXAGOV / AI Intelligence</span>
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-[#FFFFFF]">Gemini &amp; RAG Guideline Engine</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <label class="hidden md:flex relative w-72 items-center">
+            <span class="material-symbols-outlined text-[#00D4FF] absolute left-3.5 text-title-md" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search portals, reports, guidelines..." class="w-full rounded-full border border-[#087BFF]/45 bg-[#07152F]/75 pl-10 pr-gutter-md py-2 font-body text-body-md text-[#FFFFFF] placeholder:text-[#EAF3FF]/60 focus:border-[#00D4FF] focus:ring-2 focus:ring-[#00D4FF]/50 shadow-[0_0_14px_rgba(8,123,255,0.2)]">
+          </label>
+          <a href="#dashboard" onclick="event.preventDefault(); nexaGo(&#39;dashboard&#39;)" class="hidden sm:inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded-full bg-[#0B2D65]/90 border border-[#00D4FF]/40 text-[#EAF3FF] hover:text-[#FFFFFF] hover:shadow-[0_0_16px_rgba(0,212,255,0.45)] font-label text-label-sm transition-all">
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-sm">Dashboard</span>
+          </a>
+          <button type="button" aria-label="Notifications" onclick="showToast(&#39;Gemini AI prioritized 3 high-impact fixes.&#39;)" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#0B2D65]/90 border border-[#00D4FF]/40 text-[#FFFFFF] hover:shadow-[0_0_16px_rgba(0,212,255,0.45)]">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-[#00D4FF] shadow-[0_0_8px_#00D4FF]"></span>
+          </button>
+          <div class="flex items-center gap-gutter-sm px-gutter-md py-1.5 rounded-full bg-[#0B2D65]/90 border border-[#00D4FF]/40 shadow-[0_0_16px_rgba(8,123,255,0.25)]">
+            <div class="w-7 h-7 rounded-full nexa-btn-glow text-[#FFFFFF] flex items-center justify-center font-label text-label-sm">
+              <span data-design-text-token="label-sm">A</span>
+            </div>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-[#FFFFFF]">Admin</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main AI Intelligence Content -->
+      <main class="relative z-10 flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-md max-w-6xl mx-auto w-full">
+
+        <!-- Hero + Uploaded Light-Wave & AI Chip Diagram -->
+        <section class="nexa-navy-panel rounded-xl p-gutter-lg grid grid-cols-1 lg:grid-cols-12 items-center gap-gutter-lg relative overflow-hidden min-h-[190px]">
+          <div class="pointer-events-none absolute inset-0 z-0" style="background-image: linear-gradient(90deg, rgba(7,21,47,0.72) 0%, rgba(7,21,47,0.28) 46%, rgba(7,21,47,0) 76%), url(&#39;https://lh3.googleusercontent.com/aida/ALJJyrDE-ozFJ6u7R6b7r93aVUcRuPbaL8QoLK27a43fnyUD9YQLGzHaPlBE5IX8DzRDUa0Mi3Y_Ks-_my1IS9_BzeA0ESww9zQ2W2WPkPBmitHvIhYhghI6P_p64k-doT06bKIS7KVsszLg7UQ3Sk2286ngW468IrgNfzKWdreNAimrRl93C4CmIsl78dDjCjRlGqO1QekXgURAyry6PvJMpgFpJqYfPFGEjbqC75Gk1xcriOHJzw&#39;); background-size: cover; background-position: right center; background-repeat: no-repeat;" aria-hidden="true" data-stitch-original-style="c7bc3ae474611d76===../../images/banner_ai.png"></div>
+          <div class="lg:col-span-8 flex flex-col gap-gutter-sm relative z-10">
+            <div class="inline-flex items-center gap-gutter-xs self-start px-gutter-md py-1 rounded-full bg-[#087BFF]/25 border border-[#00D4FF]/50">
+              <span class="material-symbols-outlined text-[#00D4FF] text-title-md" aria-hidden="true">auto_awesome</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-[#00D4FF]">Gemini AI Analysis • RAG-Powered GIGW 3.0</span>
+            </div>
+            <h1 data-design-text-token="display-md" class="font-display text-display-md text-[#FFFFFF]">
+              AI Intelligence
+            </h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-[#FFFFFF] text-pretty">
+              Context-aware recommendations, RAG-verified GIGW guideline citations, and citizen-impact prioritization.
+            </p>
+          </div>
+        </section>
+
+        <!-- 3-Column Glowing AI Grid -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-stretch">
+          <!-- Left: AI Assistant Chat Interface -->
+          <article class="lg:col-span-4 nexa-glass-card rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm pb-gutter-sm border-b border-[#087BFF]/20">
+              <div class="w-10 h-10 rounded-xl nexa-icon-glow text-[#002E92] flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">smart_toy</span>
+              </div>
+              <div class="flex flex-col">
+                <h2 data-design-text-token="title-md" class="font-headline text-title-md text-[#07152F]">NEXA AI Assistant</h2>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-success">● Gemini 2.5 RAG Active</span>
+              </div>
+            </div>
+
+            <div id="ai-chat-log" class="flex flex-col gap-gutter-sm text-body-sm">
+              <div class="p-gutter-sm rounded-lg bg-[#FFFFFF]/85 border border-[#087BFF]/20 text-[#07152F]">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Ask anything about GIGW 3.0 clauses, citizen impact, or remediation steps.</span>
+              </div>
+              <div class="p-gutter-sm rounded-lg bg-[#07152F] text-[#FFFFFF] self-end border border-[#00D4FF]/40">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Which violation affects the most citizens?</span>
+              </div>
+              <div class="p-gutter-sm rounded-lg bg-[#FFFFFF]/85 border border-[#087BFF]/25 text-[#07152F]">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Missing <code class="font-mono">&lt;html lang&gt;</code> impacts 70% of screen-reader &amp; multilingual users (GIGW 7.1).</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm pt-gutter-xs">
+              <input id="ai-chat-input" type="text" placeholder="Ask Gemini AI..." class="flex-1 rounded-full border border-[#087BFF]/35 bg-[#FFFFFF]/95 px-gutter-md py-2 font-body text-body-md text-[#07152F] placeholder:text-[#515C89] focus:border-[#00D4FF] focus:ring-2 focus:ring-[#087BFF]/40">
+              <button type="button" onclick="sendChat()" aria-label="Send message" class="w-10 h-10 rounded-full nexa-btn-glow text-[#FFFFFF] flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Middle: Citizen-Impact-Based Issue Prioritization -->
+          <article class="lg:col-span-4 nexa-glass-card rounded-xl p-gutter-md flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <h2 data-design-text-token="title-md" class="font-headline text-title-md text-[#07152F]">Citizen Impact Priority</h2>
+              <span data-design-text-token="label-sm" class="shrink-0 px-gutter-sm py-1 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm">High Priority</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="p-gutter-sm rounded-xl bg-[#FFFFFF]/85 border border-[#087BFF]/20 flex items-center gap-gutter-sm">
+                <span class="w-7 h-7 rounded-full bg-light-error-container text-light-on-error-container flex items-center justify-center font-label text-label-sm shrink-0">1</span>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-[#07152F]">Missing language declaration</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-error">Affects 70% of citizens</span>
+                </div>
+              </div>
+              <div class="p-gutter-sm rounded-xl bg-[#FFFFFF]/85 border border-[#087BFF]/20 flex items-center gap-gutter-sm">
+                <span class="w-7 h-7 rounded-full bg-warning-container text-on-warning-container flex items-center justify-center font-label text-label-sm shrink-0">2</span>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-[#07152F]">Low contrast text</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-warning">Impacts visually impaired users</span>
+                </div>
+              </div>
+              <div class="p-gutter-sm rounded-xl bg-[#FFFFFF]/85 border border-[#087BFF]/20 flex items-center gap-gutter-sm">
+                <span class="w-7 h-7 rounded-full nexa-icon-glow text-[#002E92] flex items-center justify-center font-label text-label-sm shrink-0">3</span>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-[#07152F]">Missing alt text</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-[#0B2D65]">Affects screen reader users</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Right: RAG Guideline References + Solutions -->
+          <article class="lg:col-span-4 nexa-glass-card rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <h2 data-design-text-token="title-md" class="font-headline text-title-md text-[#07152F]">RAG Guideline References</h2>
+              <div class="p-gutter-sm rounded-lg bg-[#FFFFFF]/85 border border-[#087BFF]/25 flex flex-col gap-1">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-[#002E92]">GIGW 3.0 — Clause 7.1 (Multilingual)</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-[#0B2D65]">Violation: Root HTML lacks <code class="font-mono">lang</code> attribute.</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-success">Solution: Add <code class="font-mono">lang=&#34;en&#34;</code> &amp; regional switcher.</span>
+              </div>
+              <div class="p-gutter-sm rounded-lg bg-[#FFFFFF]/85 border border-[#087BFF]/25 flex flex-col gap-1">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-[#002E92]">WCAG 2.1 AA — SC 1.4.3 (Contrast)</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-[#0B2D65]">Violation: Footer links at 3.1:1 ratio.</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-success">Solution: Darken foreground to ≥ 4.5:1.</span>
+              </div>
+            </div>
+
+            <a href="#auto-fix-studio" onclick="event.preventDefault(); nexaGo(&#39;auto-fix-studio&#39;)" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-full nexa-btn-glow text-[#FFFFFF] font-label text-label-md">
+              <span data-design-text-token="label-md">Send to Auto-Fix Studio</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="app-toast-ai-intelligence" class="hidden fixed bottom-6 right-6 z-50 px-gutter-lg py-3 rounded-xl nexa-navy-panel text-[#FFFFFF] font-label text-label-md"></div>
+</section>
+<section id="page-auto-fix-studio" data-page="auto-fix-studio" class="nexa-page hidden">
+<div class="min-h-screen flex nexa-canvas relative overflow-x-hidden">
+
+    <!-- Pull-Out Navigation Side Panel -->
+    <dialog id="mobile-nav-drawer-auto-fix-studio" aria-label="Application Navigation" class="m-0 h-full max-h-none w-72 nexa-sidebar text-[#FFFFFF] p-gutter-lg border-r border-[#00D4FF]/25 backdrop:bg-[#07152F]/60">
+      <div class="min-h-full flex flex-col justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between pb-gutter-md border-b border-[#00D4FF]/20">
+            <div class="flex items-center gap-gutter-sm">
+              <div class="p-1.5 rounded-xl bg-[#087BFF]/15 border border-[#00D4FF]/40 shadow-[0_0_18px_rgba(0,212,255,0.35)]">
+                <svg viewBox="0 0 40 40" class="w-8 h-8 shrink-0" fill="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="nexagov-n-l-af" x1="6" y1="6" x2="26" y2="34" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#00D4FF"></stop><stop offset="100%" stop-color="#087BFF"></stop></linearGradient>
+                    <linearGradient id="nexagov-n-r-af" x1="26" y1="6" x2="34" y2="34" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#087BFF"></stop><stop offset="100%" stop-color="#7047FF"></stop></linearGradient>
+                  </defs>
+                  <path d="M9 32V11.5C9 9.5 11.4 8.6 12.7 10.1L27.5 29.9C28.8 31.4 31 30.5 31 28.5V8" stroke="url(#nexagov-n-r-af)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <path d="M9 32V11.5C9 9.5 11.4 8.6 12.7 10.1L22 22.5" stroke="url(#nexagov-n-l-af)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </div>
+              <div class="flex flex-col">
+                <span data-design-text-token="title-lg" class="font-headline text-title-lg text-[#FFFFFF] leading-none tracking-tight">NEXAGOV</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-[#00D4FF]">Governance Intelligence</span>
+              </div>
+            </div>
+            <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer-auto-fix-studio&#39;).close()" aria-label="Close navigation" class="w-8 h-8 rounded-full flex items-center justify-center text-[#EAF3FF] hover:bg-[#0B2D65]">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+            </button>
+          </div>
+          <nav aria-label="Application navigation" class="flex flex-col gap-gutter-xs">
+            <a href="#website-scanner" onclick="event.preventDefault(); nexaGo(&#39;website-scanner&#39;)" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-[#EAF3FF]/85 hover:bg-[#087BFF]/20 hover:text-[#FFFFFF] font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-[#FFFFFF]" aria-hidden="true">radar</span>
+              <span data-design-text-token="label-lg">Website Assessment</span>
+            </a>
+            <a href="#ai-intelligence" onclick="event.preventDefault(); nexaGo(&#39;ai-intelligence&#39;)" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-[#EAF3FF]/85 hover:bg-[#087BFF]/20 hover:text-[#FFFFFF] font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-[#FFFFFF]" aria-hidden="true">psychology</span>
+              <span data-design-text-token="label-lg">AI Intelligence</span>
+            </a>
+            <a href="#auto-fix-studio" onclick="event.preventDefault(); nexaGo(&#39;auto-fix-studio&#39;)" class="nexa-nav-active flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-[#FFFFFF] font-label text-label-lg">
+              <span class="material-symbols-outlined text-title-md text-[#00D4FF]" aria-hidden="true">code</span>
+              <span data-design-text-token="label-lg">Auto-Fix Studio</span>
+            </a>
+            <a href="#citizen-experience-lab" onclick="event.preventDefault(); nexaGo(&#39;citizen-experience-lab&#39;)" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-[#EAF3FF]/85 hover:bg-[#087BFF]/20 hover:text-[#FFFFFF] font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-[#FFFFFF]" aria-hidden="true">accessibility_new</span>
+              <span data-design-text-token="label-lg">Citizen Experience Lab</span>
+            </a>
+            <a href="#reports-verification" onclick="event.preventDefault(); nexaGo(&#39;reports-verification&#39;)" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-[#EAF3FF]/85 hover:bg-[#087BFF]/20 hover:text-[#FFFFFF] font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-[#FFFFFF]" aria-hidden="true">description</span>
+              <span data-design-text-token="label-lg">Reports &amp; Verification</span>
+            </a>
+            <a href="#dashboard" onclick="event.preventDefault(); nexaGo(&#39;dashboard&#39;)" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-[#EAF3FF]/85 hover:bg-[#087BFF]/20 hover:text-[#FFFFFF] font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-[#FFFFFF]" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-lg">Dashboard</span>
+            </a>
+
+            <div class="border-t border-[#00D4FF]/20 my-gutter-sm"></div>
+
+            <button type="button" onclick="showToast(&#39;Auto-Fix Studio formatting rules: W3C HTML5 + GIGW 3.0.&#39;)" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-[#EAF3FF]/85 hover:bg-[#087BFF]/20 hover:text-[#FFFFFF] font-label text-label-lg transition-colors duration-state-change text-left">
+              <span class="material-symbols-outlined text-title-md text-[#FFFFFF]" aria-hidden="true">settings</span>
+              <span data-design-text-token="label-lg">Settings</span>
+            </button>
+            <button type="button" onclick="showToast(&#39;NIC &amp; GIGW Compliance Helpdesk is available 24/7.&#39;)" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-[#EAF3FF]/85 hover:bg-[#087BFF]/20 hover:text-[#FFFFFF] font-label text-label-lg transition-colors duration-state-change text-left">
+              <span class="material-symbols-outlined text-title-md text-[#FFFFFF]" aria-hidden="true">help</span>
+              <span data-design-text-token="label-lg">Help &amp; Support</span>
+            </button>
+          </nav>
+        </div>
+
+        <footer class="pt-gutter-md border-t border-[#00D4FF]/20 flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[#00D4FF] text-title-md" aria-hidden="true">account_balance</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-[#EAF3FF]/90">Powered by GIGW Standards</span>
+        </footer>
+      </div>
+    </dialog>
+
+    <!-- Left-Edge Pull Handle for Side Panel -->
+    <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer-auto-fix-studio&#39;).showModal()" aria-label="Pull out navigation panel" class="fixed left-0 top-1/2 -translate-y-1/2 z-30 flex items-center justify-center w-6 h-16 rounded-r-xl nexa-sidebar border border-l-0 border-[#00D4FF]/45 text-[#00D4FF] shadow-[4px_0_20px_rgba(0,212,255,0.28)] hover:w-7 transition-all">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+    </button>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0 relative">
+      <!-- Top-Right Uploaded Blue-Violet Light-Wave Background Artwork -->
+      <div class="pointer-events-none absolute top-0 right-0 w-full h-[400px] overflow-hidden z-0" aria-hidden="true">
+        <div class="absolute inset-0" style="background-image: url(&#39;https://lh3.googleusercontent.com/aida/ALJJyrB2Wv3DgDMdbu0h-O74JKZ7tRRHg-c7Og6SgUz3KiD_6J_algfMJ8Wo3L36A4FH6aU2LuYDZHsnxNN4CDZ57JZp-bTbu6HiGp_2_iCagDcyasBWOXmpRU1r-Nm1TeDyjTHAUTInXKMVrvGlnrECpz5YgEIPSpn8_yej5TKjz3zz2AJ7a5hT87cXFMzZAcVI_fTlPxabr1TCi_gnqalttez-iPHoEv7YU679sSKs-gGTXcKib8GnYZ66Kufy&#39;); background-size: cover; background-position: right center; background-repeat: no-repeat; -webkit-mask-image: radial-gradient(ellipse 72% 94% at 88% 18%, rgba(0,0,0,1) 28%, rgba(0,0,0,0.82) 50%, rgba(0,0,0,0.18) 72%, rgba(0,0,0,0) 94%); mask-image: radial-gradient(ellipse 72% 94% at 88% 18%, rgba(0,0,0,1) 28%, rgba(0,0,0,0.82) 50%, rgba(0,0,0,0.18) 72%, rgba(0,0,0,0) 94%);" data-stitch-original-style="15481e13a076f2cf===../../uploads/neon-ribbons-across-deep-space-41e1a6.png"></div>
+      </div>
+
+      <header class="relative z-20 nexa-topbar px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer-auto-fix-studio&#39;).showModal()" aria-label="Open navigation panel" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#0B2D65] border border-[#00D4FF]/40 text-[#FFFFFF] hover:shadow-[0_0_16px_rgba(0,212,255,0.45)] transition-shadow">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-[#00D4FF]">NEXAGOV / Auto-Fix Studio</span>
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-[#FFFFFF]">AI Code Remediation Editor</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <label class="hidden md:flex relative w-72 items-center">
+            <span class="material-symbols-outlined text-[#00D4FF] absolute left-3.5 text-title-md" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search portals, reports, guidelines..." class="w-full rounded-full border border-[#087BFF]/45 bg-[#07152F]/75 pl-10 pr-gutter-md py-2 font-body text-body-md text-[#FFFFFF] placeholder:text-[#EAF3FF]/60 focus:border-[#00D4FF] focus:ring-2 focus:ring-[#00D4FF]/50 shadow-[0_0_14px_rgba(8,123,255,0.2)]">
+          </label>
+          <a href="#dashboard" onclick="event.preventDefault(); nexaGo(&#39;dashboard&#39;)" class="hidden sm:inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded-full bg-[#0B2D65]/90 border border-[#00D4FF]/40 text-[#EAF3FF] hover:text-[#FFFFFF] hover:shadow-[0_0_16px_rgba(0,212,255,0.45)] font-label text-label-sm transition-all">
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-sm">Dashboard</span>
+          </a>
+          <button type="button" aria-label="Notifications" onclick="showToast(&#39;3 automated HTML patches ready to apply.&#39;)" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#0B2D65]/90 border border-[#00D4FF]/40 text-[#FFFFFF] hover:shadow-[0_0_16px_rgba(0,212,255,0.45)]">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-[#00D4FF] shadow-[0_0_8px_#00D4FF]"></span>
+          </button>
+          <div class="flex items-center gap-gutter-sm px-gutter-md py-1.5 rounded-full bg-[#0B2D65]/90 border border-[#00D4FF]/40 shadow-[0_0_16px_rgba(8,123,255,0.25)]">
+            <div class="w-7 h-7 rounded-full nexa-btn-glow text-[#FFFFFF] flex items-center justify-center font-label text-label-sm">
+              <span data-design-text-token="label-sm">A</span>
+            </div>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-[#FFFFFF]">Admin</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Auto-Fix Studio Content -->
+      <main class="relative z-10 flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-md max-w-6xl mx-auto w-full">
+
+        <!-- Hero Banner + Uploaded Light-Wave & Remediation Diagram -->
+        <section class="nexa-navy-panel rounded-xl p-gutter-lg grid grid-cols-1 lg:grid-cols-12 items-center gap-gutter-lg relative overflow-hidden min-h-[190px]">
+          <div class="pointer-events-none absolute inset-0 z-0" style="background-image: linear-gradient(90deg, rgba(7,21,47,0.72) 0%, rgba(7,21,47,0.28) 46%, rgba(7,21,47,0) 76%), url(&#39;https://lh3.googleusercontent.com/aida/ALJJyrA8q6rfjAdEP3GFECN3oAjlymaoQYWyTIUc6PMIzjvd-VQVfE8460CqSQbvG13xHbxrdWipNgtBnekGy-L9ZyFIg6PHyoVzb8dqJasOeLPDWIBzrWHVzMedlAG8jWs8XossY_dRwwMNhy-LY1Fx-QmTyVJ666RzN2s0D9zQFVoWoxaK9EzrffA0j4aNXE-MobUK9OKgdmvKthVOayqvLKLuTTzJA7GFIFtCB7A9ZJOu8gY97oYEtY1J&#39;); background-size: cover; background-position: right center; background-repeat: no-repeat;" aria-hidden="true" data-stitch-original-style="1cfe34cba504ca65===../../images/banner_autofix.png"></div>
+          <div class="lg:col-span-8 flex flex-col gap-gutter-sm relative z-10">
+            <h1 data-design-text-token="display-md" class="font-display text-display-md text-[#FFFFFF]">
+              Auto-Fix Studio
+            </h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-[#EAF3FF] text-pretty">
+              Inspect detected issues, compare before/after HTML differences, and apply AI-verified code fixes.
+            </p>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <button type="button" onclick="selectFix(0, this)" class="fix-pill px-gutter-md py-1.5 rounded-full nexa-btn-glow text-[#FFFFFF] font-label text-label-sm"><span data-design-text-token="label-sm">1. Missing alt text</span></button>
+              <button type="button" onclick="selectFix(1, this)" class="fix-pill px-gutter-md py-1.5 rounded-full bg-[#FFFFFF]/90 border border-[#087BFF]/35 text-[#07152F] font-label text-label-sm"><span data-design-text-token="label-sm">2. Missing &lt;html lang&gt;</span></button>
+              <button type="button" onclick="selectFix(2, this)" class="fix-pill px-gutter-md py-1.5 rounded-full bg-[#FFFFFF]/90 border border-[#087BFF]/35 text-[#07152F] font-label text-label-sm"><span data-design-text-token="label-sm">3. Button Contrast</span></button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Dark Futuristic Code Editor Panels + Fix Summary -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-stretch">
+          <article class="lg:col-span-8 nexa-navy-panel rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md text-[#FFFFFF]">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-[#FFFFFF]">Before / After Code Diff</span>
+              <span data-design-text-token="label-sm" class="px-gutter-sm py-1 rounded-full bg-[#087BFF]/30 border border-[#00D4FF]/50 text-[#00D4FF] font-label text-label-sm">HTML5 • Highlighted Diff</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-[#FCA5A5]">− Original HTML</span>
+                <pre id="code-orig" class="rounded-lg bg-[#040D1E] border border-light-error/60 p-gutter-md font-mono text-mono-md text-[#FCA5A5] overflow-x-auto"><code>1  &lt;img src=&#34;logo.png&#34;&gt;</code></pre>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-[#00D4FF]">+ AI-Corrected HTML</span>
+                <pre id="code-fixed" class="rounded-lg bg-[#040D1E] border-2 border-[#00D4FF] shadow-[0_0_18px_rgba(0,212,255,0.25)] p-gutter-md font-mono text-mono-md text-[#86EFAC] overflow-x-auto"><code>1  &lt;img src=&#34;logo.png&#34;
+2       alt=&#34;Government Logo&#34;&gt;</code></pre>
+              </div>
+            </div>
+
+            <div id="fix-explanation" class="rounded-lg bg-[#0B2D65]/75 border border-[#087BFF]/45 p-gutter-md flex flex-col gap-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-[#00D4FF]">Why this fix matters (GIGW Clause 5.2.1)</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-[#EAF3FF]">Adding descriptive <code class="font-mono">alt</code> text ensures screen readers announce the official emblem to visually impaired citizens.</span>
+            </div>
+
+            <div id="fix-banner" class="rounded-lg bg-success-container border border-success/40 px-gutter-md py-2.5 flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-success text-title-md" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-success-container">Fix verified and ready to apply!</span>
+            </div>
+          </article>
+
+          <!-- Right: Actions Panel -->
+          <article class="lg:col-span-4 nexa-glass-card rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-[#07152F]">Fix Summary</h2>
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-success text-title-md" aria-hidden="true">check_circle</span><span data-design-text-token="body-md" class="font-body text-body-md text-[#07152F]">Added descriptive alt text</span></div>
+                <div class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-success text-title-md" aria-hidden="true">check_circle</span><span data-design-text-token="body-md" class="font-body text-body-md text-[#07152F]">WCAG 2.1 AA compliant</span></div>
+                <div class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-success text-title-md" aria-hidden="true">check_circle</span><span data-design-text-token="body-md" class="font-body text-body-md text-[#07152F]">Zero layout regressions</span></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="showToast(&#39;AI fix applied to staging DOM!&#39;)" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-3 rounded-full bg-light-primary nexa-btn-glow text-[#FFFFFF] font-label text-label-md transition-all duration-state-change">
+                <span data-design-text-token="label-md">Apply Fix</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span>
+              </button>
+              <button type="button" onclick="showToast(&#39;Corrected HTML package prepared — use Export in toolbar to save.&#39;)" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-full bg-[#FFFFFF]/90 border border-[#087BFF]/40 text-[#002E92] font-label text-label-md hover:bg-[#DCE1FF]">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                <span data-design-text-token="label-md">Download Corrected HTML</span>
+              </button>
+              <a href="#website-scanner" onclick="event.preventDefault(); nexaGo(&#39;website-scanner&#39;)" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-full bg-[#FFFFFF]/90 border border-[#087BFF]/30 text-[#07152F] font-label text-label-md hover:border-[#087BFF]">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
+                <span data-design-text-token="label-md">Re-scan Website</span>
+              </a>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="app-toast-auto-fix-studio" class="hidden fixed bottom-6 right-6 z-50 px-gutter-lg py-3 rounded-xl nexa-navy-panel text-[#FFFFFF] font-label text-label-md"></div>
+</section>
+<section id="page-citizen-experience-lab" data-page="citizen-experience-lab" class="nexa-page hidden">
+<div class="min-h-screen flex nexa-canvas relative overflow-x-hidden">
+
+    <!-- Pull-Out Navigation Side Panel -->
+    <dialog id="mobile-nav-drawer-citizen-experience-lab" aria-label="Application Navigation" class="m-0 h-full max-h-none w-72 nexa-sidebar text-[#FFFFFF] p-gutter-lg border-r border-[#00D4FF]/25 backdrop:bg-[#07152F]/60">
+      <div class="min-h-full flex flex-col justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between pb-gutter-md border-b border-[#00D4FF]/20">
+            <div class="flex items-center gap-gutter-sm">
+              <div class="p-1.5 rounded-xl bg-[#087BFF]/15 border border-[#00D4FF]/40 shadow-[0_0_18px_rgba(0,212,255,0.35)]">
+                <svg viewBox="0 0 40 40" class="w-8 h-8 shrink-0" fill="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="nexagov-n-l-cl" x1="6" y1="6" x2="26" y2="34" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#00D4FF"></stop><stop offset="100%" stop-color="#087BFF"></stop></linearGradient>
+                    <linearGradient id="nexagov-n-r-cl" x1="26" y1="6" x2="34" y2="34" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#087BFF"></stop><stop offset="100%" stop-color="#7047FF"></stop></linearGradient>
+                  </defs>
+                  <path d="M9 32V11.5C9 9.5 11.4 8.6 12.7 10.1L27.5 29.9C28.8 31.4 31 30.5 31 28.5V8" stroke="url(#nexagov-n-r-cl)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <path d="M9 32V11.5C9 9.5 11.4 8.6 12.7 10.1L22 22.5" stroke="url(#nexagov-n-l-cl)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </div>
+              <div class="flex flex-col">
+                <span data-design-text-token="title-lg" class="font-headline text-title-lg text-[#FFFFFF] leading-none tracking-tight">NEXAGOV</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-[#00D4FF]">Governance Intelligence</span>
+              </div>
+            </div>
+            <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer-citizen-experience-lab&#39;).close()" aria-label="Close navigation" class="w-8 h-8 rounded-full flex items-center justify-center text-[#EAF3FF] hover:bg-[#0B2D65]">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+            </button>
+          </div>
+          <nav aria-label="Application navigation" class="flex flex-col gap-gutter-xs">
+            <a href="#website-scanner" onclick="event.preventDefault(); nexaGo(&#39;website-scanner&#39;)" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-[#EAF3FF]/85 hover:bg-[#087BFF]/20 hover:text-[#FFFFFF] font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-[#FFFFFF]" aria-hidden="true">radar</span>
+              <span data-design-text-token="label-lg">Website Assessment</span>
+            </a>
+            <a href="#ai-intelligence" onclick="event.preventDefault(); nexaGo(&#39;ai-intelligence&#39;)" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-[#EAF3FF]/85 hover:bg-[#087BFF]/20 hover:text-[#FFFFFF] font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-[#FFFFFF]" aria-hidden="true">psychology</span>
+              <span data-design-text-token="label-lg">AI Intelligence</span>
+            </a>
+            <a href="#auto-fix-studio" onclick="event.preventDefault(); nexaGo(&#39;auto-fix-studio&#39;)" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-[#EAF3FF]/85 hover:bg-[#087BFF]/20 hover:text-[#FFFFFF] font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-[#FFFFFF]" aria-hidden="true">code</span>
+              <span data-design-text-token="label-lg">Auto-Fix Studio</span>
+            </a>
+            <a href="#citizen-experience-lab" onclick="event.preventDefault(); nexaGo(&#39;citizen-experience-lab&#39;)" class="nexa-nav-active flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-[#FFFFFF] font-label text-label-lg">
+              <span class="material-symbols-outlined text-title-md text-[#00D4FF]" aria-hidden="true">accessibility_new</span>
+              <span data-design-text-token="label-lg">Citizen Experience Lab</span>
+            </a>
+            <a href="#reports-verification" onclick="event.preventDefault(); nexaGo(&#39;reports-verification&#39;)" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-[#EAF3FF]/85 hover:bg-[#087BFF]/20 hover:text-[#FFFFFF] font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-[#FFFFFF]" aria-hidden="true">description</span>
+              <span data-design-text-token="label-lg">Reports &amp; Verification</span>
+            </a>
+            <a href="#dashboard" onclick="event.preventDefault(); nexaGo(&#39;dashboard&#39;)" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-[#EAF3FF]/85 hover:bg-[#087BFF]/20 hover:text-[#FFFFFF] font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-[#FFFFFF]" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-lg">Dashboard</span>
+            </a>
+
+            <div class="border-t border-[#00D4FF]/20 my-gutter-sm"></div>
+
+            <button type="button" onclick="showToast(&#39;Citizen Experience Lab calibrated to WCAG 2.1 AA.&#39;)" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-[#EAF3FF]/85 hover:bg-[#087BFF]/20 hover:text-[#FFFFFF] font-label text-label-lg transition-colors duration-state-change text-left">
+              <span class="material-symbols-outlined text-title-md text-[#FFFFFF]" aria-hidden="true">settings</span>
+              <span data-design-text-token="label-lg">Settings</span>
+            </button>
+            <button type="button" onclick="showToast(&#39;NIC &amp; GIGW Compliance Helpdesk is available 24/7.&#39;)" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-[#EAF3FF]/85 hover:bg-[#087BFF]/20 hover:text-[#FFFFFF] font-label text-label-lg transition-colors duration-state-change text-left">
+              <span class="material-symbols-outlined text-title-md text-[#FFFFFF]" aria-hidden="true">help</span>
+              <span data-design-text-token="label-lg">Help &amp; Support</span>
+            </button>
+          </nav>
+        </div>
+
+        <footer class="pt-gutter-md border-t border-[#00D4FF]/20 flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[#00D4FF] text-title-md" aria-hidden="true">account_balance</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-[#EAF3FF]/90">Powered by GIGW Standards</span>
+        </footer>
+      </div>
+    </dialog>
+
+    <!-- Left-Edge Pull Handle for Side Panel -->
+    <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer-citizen-experience-lab&#39;).showModal()" aria-label="Pull out navigation panel" class="fixed left-0 top-1/2 -translate-y-1/2 z-30 flex items-center justify-center w-6 h-16 rounded-r-xl nexa-sidebar border border-l-0 border-[#00D4FF]/45 text-[#00D4FF] shadow-[4px_0_20px_rgba(0,212,255,0.28)] hover:w-7 transition-all">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+    </button>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0 relative">
+      <!-- Top-Right Uploaded Blue-Violet Light-Wave Background Artwork -->
+      <div class="pointer-events-none absolute top-0 right-0 w-full h-[400px] overflow-hidden z-0" aria-hidden="true">
+        <div class="absolute inset-0" style="background-image: url(&#39;https://lh3.googleusercontent.com/aida/ALJJyrB2Wv3DgDMdbu0h-O74JKZ7tRRHg-c7Og6SgUz3KiD_6J_algfMJ8Wo3L36A4FH6aU2LuYDZHsnxNN4CDZ57JZp-bTbu6HiGp_2_iCagDcyasBWOXmpRU1r-Nm1TeDyjTHAUTInXKMVrvGlnrECpz5YgEIPSpn8_yej5TKjz3zz2AJ7a5hT87cXFMzZAcVI_fTlPxabr1TCi_gnqalttez-iPHoEv7YU679sSKs-gGTXcKib8GnYZ66Kufy&#39;); background-size: cover; background-position: right center; background-repeat: no-repeat; -webkit-mask-image: radial-gradient(ellipse 72% 94% at 88% 18%, rgba(0,0,0,1) 28%, rgba(0,0,0,0.82) 50%, rgba(0,0,0,0.18) 72%, rgba(0,0,0,0) 94%); mask-image: radial-gradient(ellipse 72% 94% at 88% 18%, rgba(0,0,0,1) 28%, rgba(0,0,0,0.82) 50%, rgba(0,0,0,0.18) 72%, rgba(0,0,0,0) 94%);" data-stitch-original-style="15481e13a076f2cf===../../uploads/neon-ribbons-across-deep-space-41e1a6.png"></div>
+      </div>
+
+      <header class="relative z-20 nexa-topbar px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer-citizen-experience-lab&#39;).showModal()" aria-label="Open navigation panel" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#0B2D65] border border-[#00D4FF]/40 text-[#FFFFFF] hover:shadow-[0_0_16px_rgba(0,212,255,0.45)] transition-shadow">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-[#00D4FF]">NEXAGOV / Citizen Experience Lab</span>
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-[#FFFFFF]">Interactive Accessibility Simulator</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <label class="hidden md:flex relative w-72 items-center">
+            <span class="material-symbols-outlined text-[#00D4FF] absolute left-3.5 text-title-md" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search portals, reports, guidelines..." class="w-full rounded-full border border-[#087BFF]/45 bg-[#07152F]/75 pl-10 pr-gutter-md py-2 font-body text-body-md text-[#FFFFFF] placeholder:text-[#EAF3FF]/60 focus:border-[#00D4FF] focus:ring-2 focus:ring-[#00D4FF]/50 shadow-[0_0_14px_rgba(8,123,255,0.2)]">
+          </label>
+          <a href="#dashboard" onclick="event.preventDefault(); nexaGo(&#39;dashboard&#39;)" class="hidden sm:inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded-full bg-[#0B2D65]/90 border border-[#00D4FF]/40 text-[#EAF3FF] hover:text-[#FFFFFF] hover:shadow-[0_0_16px_rgba(0,212,255,0.45)] font-label text-label-sm transition-all">
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-sm">Dashboard</span>
+          </a>
+          <button type="button" aria-label="Notifications" onclick="showToast(&#39;6 simulation profiles ready for testing.&#39;)" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#0B2D65]/90 border border-[#00D4FF]/40 text-[#FFFFFF] hover:shadow-[0_0_16px_rgba(0,212,255,0.45)]">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-[#00D4FF] shadow-[0_0_8px_#00D4FF]"></span>
+          </button>
+          <div class="flex items-center gap-gutter-sm px-gutter-md py-1.5 rounded-full bg-[#0B2D65]/90 border border-[#00D4FF]/40 shadow-[0_0_16px_rgba(8,123,255,0.25)]">
+            <div class="w-7 h-7 rounded-full nexa-btn-glow text-[#FFFFFF] flex items-center justify-center font-label text-label-sm">
+              <span data-design-text-token="label-sm">A</span>
+            </div>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-[#FFFFFF]">Admin</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Citizen Experience Lab Content -->
+      <main class="relative z-10 flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-md max-w-6xl mx-auto w-full">
+
+        <!-- Hero Banner + Uploaded Light-Wave & Citizen Accessibility Diagram -->
+        <section class="nexa-navy-panel rounded-xl p-gutter-lg grid grid-cols-1 lg:grid-cols-12 items-center gap-gutter-lg relative overflow-hidden min-h-[190px]">
+          <div class="pointer-events-none absolute inset-0 z-0" style="background-image: linear-gradient(90deg, rgba(7,21,47,0.72) 0%, rgba(7,21,47,0.28) 46%, rgba(7,21,47,0) 76%), url(&#39;https://lh3.googleusercontent.com/aida/ALJJyrCNvC90q_NysT6kRYl1FiqEtxTWVEIIkcdiXshVQ20CIhNT6WZLKSyjTTvIfNzMyK_r9YHGLLzkxCz2EqDUdrJaRT-CbIOLsS9lWYalOkXzeZ_m50cdcthsFhvAfMFLvuRkkgjYZhRENCKpKsfyUJf2OQYGXSBcNwQ6IFauKPxvvaQ-6sEQv0eRSZ2lpGYjg4zdK4gHu-7wg5xKkP6Xohj5d9oJerlAfWxYeui-evQd2a9gL6AOHFNEow&#39;); background-size: cover; background-position: right center; background-repeat: no-repeat;" aria-hidden="true" data-stitch-original-style="535000bd59de5cef===../../images/banner_citizen.png"></div>
+          <div class="lg:col-span-8 flex flex-col gap-gutter-sm relative z-10">
+            <h1 data-design-text-token="display-md" class="font-display text-display-md text-[#FFFFFF]">
+              Citizen Experience Lab
+            </h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-[#EAF3FF] text-pretty">
+              Test how your government website performs across 6 real-world citizen accessibility and network conditions.
+            </p>
+          </div>
+        </section>
+
+        <!-- 6 Simulation Modes -->
+        <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-gutter-sm">
+          <article tabindex="0" onclick="selectMode(&#39;Low Vision Simulation&#39;, &#39;Blur &amp; 150% zoom test active — headings remain legible.&#39;, this)" class="sim-card cursor-pointer nexa-sim-active rounded-xl p-gutter-md flex flex-col items-center text-center gap-gutter-xs">
+            <span class="w-9 h-9 rounded-full nexa-btn-glow text-[#FFFFFF] flex items-center justify-center"><span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-[#07152F]">Low Vision</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-[#0B2D65]">Magnify</span>
+          </article>
+
+          <article tabindex="0" onclick="selectMode(&#39;Color Blindness Simulation&#39;, &#39;Deuteranopia filter active — status relies on icons + text.&#39;, this)" class="sim-card cursor-pointer nexa-glass-card rounded-xl p-gutter-md flex flex-col items-center text-center gap-gutter-xs">
+            <span class="w-9 h-9 rounded-full bg-warning-container text-warning flex items-center justify-center"><span class="material-symbols-outlined text-title-md" aria-hidden="true">palette</span></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-[#07152F]">Color Blindness</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-[#0B2D65]">Contrast</span>
+          </article>
+
+          <article tabindex="0" onclick="selectMode(&#39;Keyboard-Only Navigation&#39;, &#39;Tab-order focus rings verified across 18 interactive controls.&#39;, this)" class="sim-card cursor-pointer nexa-glass-card rounded-xl p-gutter-md flex flex-col items-center text-center gap-gutter-xs">
+            <span class="w-9 h-9 rounded-full bg-light-secondary-container text-[#002E92] flex items-center justify-center"><span class="material-symbols-outlined text-title-md" aria-hidden="true">keyboard</span></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-[#07152F]">Keyboard-Only</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-[#0B2D65]">Tab flow</span>
+          </article>
+
+          <article tabindex="0" onclick="selectMode(&#39;Screen Reader Preview&#39;, &#39;ARIA landmarks &amp; alt text read-aloud sequence verified.&#39;, this)" class="sim-card cursor-pointer nexa-glass-card rounded-xl p-gutter-md flex flex-col items-center text-center gap-gutter-xs">
+            <span class="w-9 h-9 rounded-full bg-light-secondary-container text-[#002E92] flex items-center justify-center"><span class="material-symbols-outlined text-title-md" aria-hidden="true">volume_up</span></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-[#07152F]">Screen Reader</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-[#0B2D65]">ARIA audio</span>
+          </article>
+
+          <article tabindex="0" onclick="selectMode(&#39;Mobile Experience&#39;, &#39;390px responsive viewport — zero horizontal overflow.&#39;, this)" class="sim-card cursor-pointer nexa-glass-card rounded-xl p-gutter-md flex flex-col items-center text-center gap-gutter-xs">
+            <span class="w-9 h-9 rounded-full bg-success-container text-success flex items-center justify-center"><span class="material-symbols-outlined text-title-md" aria-hidden="true">smartphone</span></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-[#07152F]">Mobile Experience</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-[#0B2D65]">390px view</span>
+          </article>
+
+          <article tabindex="0" onclick="selectMode(&#39;Low Bandwidth Simulation&#39;, &#39;3G throttle (400 kbps) — core content loads in 1.8s.&#39;, this)" class="sim-card cursor-pointer nexa-glass-card rounded-xl p-gutter-md flex flex-col items-center text-center gap-gutter-xs">
+            <span class="w-9 h-9 rounded-full bg-light-error-container text-light-error flex items-center justify-center"><span class="material-symbols-outlined text-title-md" aria-hidden="true">speed</span></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-[#07152F]">Low Bandwidth</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-[#0B2D65]">3G rural</span>
+          </article>
+        </section>
+
+        <!-- Luminous Website Preview Frame + Citizen-Impact Insights -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-stretch">
+          <article class="lg:col-span-7 nexa-glass-card rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span id="preview-title" data-design-text-token="title-md" class="font-title text-title-md text-[#07152F]">Preview (Low Vision Simulation)</span>
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" onclick="adjustZoom(-10)" class="px-2 py-0.5 rounded bg-[#FFFFFF] border border-[#087BFF]/30 font-label text-label-sm text-[#002E92] hover:bg-[#DCE1FF]">A-</button>
+                <span id="zoom-pct-label" data-design-text-token="label-sm" class="font-label text-label-sm text-[#07152F]">100%</span>
+                <button type="button" onclick="adjustZoom(10)" class="px-2 py-0.5 rounded bg-[#FFFFFF] border border-[#087BFF]/30 font-label text-label-sm text-[#002E92] hover:bg-[#DCE1FF]">A+</button>
+              </div>
+            </div>
+            <div class="relative rounded-xl overflow-hidden nexa-navy-panel text-[#FFFFFF] p-gutter-xl">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAItbPAjbBnYsZr4-FYNTdtGescBjYHg4gQ44ygKhoIGiq24c99uzWOvxzhDgPPaoGOP1vU9g0atgpge0ahTFlCJxMaQRcjVL9yHBhE_PWznTPihSYfyNCYkfSX2mKOnCW0nuoWv-2wkQOXhySd-06NwZ5rZZAIcINvEnBDFhwaCYV3eeK2u8DaWLOep0Aasq2CREACYqsiluI0lnIe3CZLCeY_2tI9J-HEChH5n8wu70iLg2QhV6XXrF_8biEFRqJlhOtZiPw" alt="Digital India portal preview" class="absolute inset-0 w-full h-full object-cover opacity-35" data-stitch-original-src="5e655049142a5cca===../../images/dashboard_banner_parliament.jpg">
+              <div class="absolute inset-0 bg-gradient-to-r from-[#07152F]/90 via-[#0B2D65]/75 to-[#07152F]/55"></div>
+              <div id="preview-zoom-box" class="relative z-10 flex flex-col gap-gutter-xs transition-transform duration-150 origin-left">
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-[#FFFFFF]">Digital India</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-[#00D4FF]">Power To Empower — Citizen Portal Preview</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="lg:col-span-5 nexa-glass-card rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-[#07152F]">Citizen-Impact Insights</h2>
+              <p id="sim-insight" data-design-text-token="body-md" class="font-body text-body-md text-[#0B2D65]">Blur &amp; 150% zoom test active — headings remain legible.</p>
+              <div class="flex items-center gap-gutter-sm p-gutter-sm rounded-lg bg-success-container/75 border border-success/30">
+                <span class="material-symbols-outlined text-success text-title-md" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-success-container">95% Citizen Usability Score</span>
+              </div>
+            </div>
+            <a href="#reports-verification" onclick="event.preventDefault(); nexaGo(&#39;reports-verification&#39;)" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-full nexa-btn-glow text-[#FFFFFF] font-label text-label-md">
+              <span data-design-text-token="label-md">Export Lab Findings</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="app-toast-citizen-experience-lab" class="hidden fixed bottom-6 right-6 z-50 px-gutter-lg py-3 rounded-xl nexa-navy-panel text-[#FFFFFF] font-label text-label-md"></div>
+</section>
+<section id="page-reports-verification" data-page="reports-verification" class="nexa-page hidden">
+<div class="min-h-screen flex nexa-canvas relative overflow-x-hidden">
+
+    <!-- Pull-Out Navigation Side Panel -->
+    <dialog id="mobile-nav-drawer-reports-verification" aria-label="Application Navigation" class="m-0 h-full max-h-none w-72 nexa-sidebar text-[#FFFFFF] p-gutter-lg border-r border-[#00D4FF]/25 backdrop:bg-[#07152F]/60">
+      <div class="min-h-full flex flex-col justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between pb-gutter-md border-b border-[#00D4FF]/20">
+            <div class="flex items-center gap-gutter-sm">
+              <div class="p-1.5 rounded-xl bg-[#087BFF]/15 border border-[#00D4FF]/40 shadow-[0_0_18px_rgba(0,212,255,0.35)]">
+                <svg viewBox="0 0 40 40" class="w-8 h-8 shrink-0" fill="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="nexagov-n-l-rv" x1="6" y1="6" x2="26" y2="34" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#00D4FF"></stop><stop offset="100%" stop-color="#087BFF"></stop></linearGradient>
+                    <linearGradient id="nexagov-n-r-rv" x1="26" y1="6" x2="34" y2="34" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#087BFF"></stop><stop offset="100%" stop-color="#7047FF"></stop></linearGradient>
+                  </defs>
+                  <path d="M9 32V11.5C9 9.5 11.4 8.6 12.7 10.1L27.5 29.9C28.8 31.4 31 30.5 31 28.5V8" stroke="url(#nexagov-n-r-rv)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <path d="M9 32V11.5C9 9.5 11.4 8.6 12.7 10.1L22 22.5" stroke="url(#nexagov-n-l-rv)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </div>
+              <div class="flex flex-col">
+                <span data-design-text-token="title-lg" class="font-headline text-title-lg text-[#FFFFFF] leading-none tracking-tight">NEXAGOV</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-[#00D4FF]">Governance Intelligence</span>
+              </div>
+            </div>
+            <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer-reports-verification&#39;).close()" aria-label="Close navigation" class="w-8 h-8 rounded-full flex items-center justify-center text-[#EAF3FF] hover:bg-[#0B2D65]">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+            </button>
+          </div>
+          <nav aria-label="Application navigation" class="flex flex-col gap-gutter-xs">
+            <a href="#website-scanner" onclick="event.preventDefault(); nexaGo(&#39;website-scanner&#39;)" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-[#EAF3FF]/85 hover:bg-[#087BFF]/20 hover:text-[#FFFFFF] font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-[#FFFFFF]" aria-hidden="true">radar</span>
+              <span data-design-text-token="label-lg">Website Assessment</span>
+            </a>
+            <a href="#ai-intelligence" onclick="event.preventDefault(); nexaGo(&#39;ai-intelligence&#39;)" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-[#EAF3FF]/85 hover:bg-[#087BFF]/20 hover:text-[#FFFFFF] font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-[#FFFFFF]" aria-hidden="true">psychology</span>
+              <span data-design-text-token="label-lg">AI Intelligence</span>
+            </a>
+            <a href="#auto-fix-studio" onclick="event.preventDefault(); nexaGo(&#39;auto-fix-studio&#39;)" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-[#EAF3FF]/85 hover:bg-[#087BFF]/20 hover:text-[#FFFFFF] font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-[#FFFFFF]" aria-hidden="true">code</span>
+              <span data-design-text-token="label-lg">Auto-Fix Studio</span>
+            </a>
+            <a href="#citizen-experience-lab" onclick="event.preventDefault(); nexaGo(&#39;citizen-experience-lab&#39;)" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-[#EAF3FF]/85 hover:bg-[#087BFF]/20 hover:text-[#FFFFFF] font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-[#FFFFFF]" aria-hidden="true">accessibility_new</span>
+              <span data-design-text-token="label-lg">Citizen Experience Lab</span>
+            </a>
+            <a href="#reports-verification" onclick="event.preventDefault(); nexaGo(&#39;reports-verification&#39;)" class="nexa-nav-active flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-[#FFFFFF] font-label text-label-lg">
+              <span class="material-symbols-outlined text-title-md text-[#00D4FF]" aria-hidden="true">description</span>
+              <span data-design-text-token="label-lg">Reports &amp; Verification</span>
+            </a>
+            <a href="#dashboard" onclick="event.preventDefault(); nexaGo(&#39;dashboard&#39;)" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-[#EAF3FF]/85 hover:bg-[#087BFF]/20 hover:text-[#FFFFFF] font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-[#FFFFFF]" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-lg">Dashboard</span>
+            </a>
+
+            <div class="border-t border-[#00D4FF]/20 my-gutter-sm"></div>
+
+            <button type="button" onclick="showToast(&#39;Audit retention set to 365 days per GIGW 3.0.&#39;)" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-[#EAF3FF]/85 hover:bg-[#087BFF]/20 hover:text-[#FFFFFF] font-label text-label-lg transition-colors duration-state-change text-left">
+              <span class="material-symbols-outlined text-title-md text-[#FFFFFF]" aria-hidden="true">settings</span>
+              <span data-design-text-token="label-lg">Settings</span>
+            </button>
+            <button type="button" onclick="showToast(&#39;NIC &amp; GIGW Compliance Helpdesk is available 24/7.&#39;)" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-[#EAF3FF]/85 hover:bg-[#087BFF]/20 hover:text-[#FFFFFF] font-label text-label-lg transition-colors duration-state-change text-left">
+              <span class="material-symbols-outlined text-title-md text-[#FFFFFF]" aria-hidden="true">help</span>
+              <span data-design-text-token="label-lg">Help &amp; Support</span>
+            </button>
+          </nav>
+        </div>
+
+        <footer class="pt-gutter-md border-t border-[#00D4FF]/20 flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[#00D4FF] text-title-md" aria-hidden="true">account_balance</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-[#EAF3FF]/90">Powered by GIGW Standards</span>
+        </footer>
+      </div>
+    </dialog>
+
+    <!-- Left-Edge Pull Handle for Side Panel -->
+    <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer-reports-verification&#39;).showModal()" aria-label="Pull out navigation panel" class="fixed left-0 top-1/2 -translate-y-1/2 z-30 flex items-center justify-center w-6 h-16 rounded-r-xl nexa-sidebar border border-l-0 border-[#00D4FF]/45 text-[#00D4FF] shadow-[4px_0_20px_rgba(0,212,255,0.28)] hover:w-7 transition-all">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+    </button>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0 relative">
+      <!-- Top-Right Uploaded Blue-Violet Light-Wave Background Artwork -->
+      <div class="pointer-events-none absolute top-0 right-0 w-full h-[400px] overflow-hidden z-0" aria-hidden="true">
+        <div class="absolute inset-0" style="background-image: url(&#39;https://lh3.googleusercontent.com/aida/ALJJyrB2Wv3DgDMdbu0h-O74JKZ7tRRHg-c7Og6SgUz3KiD_6J_algfMJ8Wo3L36A4FH6aU2LuYDZHsnxNN4CDZ57JZp-bTbu6HiGp_2_iCagDcyasBWOXmpRU1r-Nm1TeDyjTHAUTInXKMVrvGlnrECpz5YgEIPSpn8_yej5TKjz3zz2AJ7a5hT87cXFMzZAcVI_fTlPxabr1TCi_gnqalttez-iPHoEv7YU679sSKs-gGTXcKib8GnYZ66Kufy&#39;); background-size: cover; background-position: right center; background-repeat: no-repeat; -webkit-mask-image: radial-gradient(ellipse 72% 94% at 88% 18%, rgba(0,0,0,1) 28%, rgba(0,0,0,0.82) 50%, rgba(0,0,0,0.18) 72%, rgba(0,0,0,0) 94%); mask-image: radial-gradient(ellipse 72% 94% at 88% 18%, rgba(0,0,0,1) 28%, rgba(0,0,0,0.82) 50%, rgba(0,0,0,0.18) 72%, rgba(0,0,0,0) 94%);" data-stitch-original-style="15481e13a076f2cf===../../uploads/neon-ribbons-across-deep-space-41e1a6.png"></div>
+      </div>
+
+      <header class="relative z-20 nexa-topbar px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer-reports-verification&#39;).showModal()" aria-label="Open navigation panel" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#0B2D65] border border-[#00D4FF]/40 text-[#FFFFFF] hover:shadow-[0_0_16px_rgba(0,212,255,0.45)] transition-shadow">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-[#00D4FF]">NEXAGOV / Reports &amp; Verification</span>
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-[#FFFFFF]">Compliance Certificates &amp; History</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <label class="hidden md:flex relative w-72 items-center">
+            <span class="material-symbols-outlined text-[#00D4FF] absolute left-3.5 text-title-md" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search portals, reports, guidelines..." class="w-full rounded-full border border-[#087BFF]/45 bg-[#07152F]/75 pl-10 pr-gutter-md py-2 font-body text-body-md text-[#FFFFFF] placeholder:text-[#EAF3FF]/60 focus:border-[#00D4FF] focus:ring-2 focus:ring-[#00D4FF]/50 shadow-[0_0_14px_rgba(8,123,255,0.2)]">
+          </label>
+          <a href="#dashboard" onclick="event.preventDefault(); nexaGo(&#39;dashboard&#39;)" class="hidden sm:inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded-full bg-[#0B2D65]/90 border border-[#00D4FF]/40 text-[#EAF3FF] hover:text-[#FFFFFF] hover:shadow-[0_0_16px_rgba(0,212,255,0.45)] font-label text-label-sm transition-all">
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-sm">Dashboard</span>
+          </a>
+          <button type="button" aria-label="Notifications" onclick="showToast(&#39;2 compliance certificates verified today.&#39;)" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#0B2D65]/90 border border-[#00D4FF]/40 text-[#FFFFFF] hover:shadow-[0_0_16px_rgba(0,212,255,0.45)]">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-[#00D4FF] shadow-[0_0_8px_#00D4FF]"></span>
+          </button>
+          <div class="flex items-center gap-gutter-sm px-gutter-md py-1.5 rounded-full bg-[#0B2D65]/90 border border-[#00D4FF]/40 shadow-[0_0_16px_rgba(8,123,255,0.25)]">
+            <div class="w-7 h-7 rounded-full nexa-btn-glow text-[#FFFFFF] flex items-center justify-center font-label text-label-sm">
+              <span data-design-text-token="label-sm">A</span>
+            </div>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-[#FFFFFF]">Admin</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Reports & Verification Content -->
+      <main class="relative z-10 flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-md max-w-6xl mx-auto w-full">
+
+        <!-- Hero Banner + Uploaded Light-Wave & Reports Verification Diagram -->
+        <section class="nexa-navy-panel rounded-xl p-gutter-lg grid grid-cols-1 lg:grid-cols-12 items-center gap-gutter-lg relative overflow-hidden min-h-[190px]">
+          <div class="pointer-events-none absolute inset-0 z-0" style="background-image: linear-gradient(90deg, rgba(7,21,47,0.72) 0%, rgba(7,21,47,0.28) 46%, rgba(7,21,47,0) 76%), url(&#39;https://lh3.googleusercontent.com/aida/ALJJyrBnIY4xpiy24-tU5viFo8ccW6C1m2AlXaIdgRBKKdopSsOru1MsRFXmbKm8kUyjxPKMMVBh2A4QjHv0RnYPlXdYnRZZXxz3-YON17xTghFzdPE9z__6GkZItT05dnn-t9-W9yiPyKmR0Ak5Qpps0X4uU40L1CklnRKLwRF1f1J_32hU1y3FOqI4grZqMHINQlqA-YWLT06UKC96Gk_KLJf0Tn-X8O2Megnlfl9-DJnYxWfqLR5Ebh0nMg&#39;); background-size: cover; background-position: right center; background-repeat: no-repeat;" aria-hidden="true" data-stitch-original-style="bf66c24e163bb327===../../images/banner_reports.png"></div>
+          <div class="lg:col-span-8 flex flex-col items-start gap-gutter-sm relative z-10">
+            <h1 data-design-text-token="display-md" class="font-display text-display-md text-[#FFFFFF]">
+              Reports &amp; Verification
+            </h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-[#EAF3FF] text-pretty">
+              Compare before/after compliance scores, verify resolved issues, and download official audit reports.
+            </p>
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="showToast(&#39;GIGW 3.0 PDF Compliance Report prepared — use Export in toolbar.&#39;)" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-2.5 rounded-full bg-light-primary nexa-btn-glow text-[#FFFFFF] font-label text-label-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">picture_as_pdf</span>
+              <span data-design-text-token="label-md">Download PDF Report</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Glowing Before / After Score + Verification Summary -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <article class="nexa-glass-card rounded-xl p-gutter-md flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-[#0B2D65]">Before / After Score</span>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-[#002E92]">74% → 92.4%</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-[#116631]">↑ +18.4% improvement</span>
+          </article>
+          <article class="nexa-glass-card rounded-xl p-gutter-md flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-[#0B2D65]">Resolved Issues</span>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-success">62</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-[#0B2D65]">Verified by AI &amp; GIGW</span>
+          </article>
+          <article class="nexa-glass-card rounded-xl p-gutter-md flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-[#0B2D65]">Remaining Issues</span>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-warning">22</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-[#0B2D65]">Low / Medium priority</span>
+          </article>
+          <article class="nexa-navy-panel rounded-xl p-gutter-md flex flex-col gap-1 text-[#FFFFFF]">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-[#EAF3FF]">Verification Status</span>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-[#00D4FF]">Verified</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-[#EAF3FF]">Certificate #NX-2025-04</span>
+          </article>
+        </section>
+
+        <!-- Previous Assessment History Table -->
+        <section class="nexa-glass-card rounded-xl p-gutter-lg">
+          <div class="flex items-center justify-between pb-gutter-md">
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-[#07152F]">Previous Assessment History</h2>
+            <button type="button" onclick="nexaGo(&#39;dashboard&#39;)" class="font-label text-label-md text-[#002E92] hover:underline"><span data-design-text-token="label-md">Compare Assessment Results →</span></button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-[#087BFF]/25">
+                  <th class="py-2.5 px-gutter-md font-label text-label-md text-[#0B2D65]">Date &amp; Time</th>
+                  <th class="py-2.5 px-gutter-md font-label text-label-md text-[#0B2D65]">Website</th>
+                  <th class="py-2.5 px-gutter-md font-label text-label-md text-[#0B2D65]">Before → After</th>
+                  <th class="py-2.5 px-gutter-md font-label text-label-md text-[#0B2D65]">Verification Status</th>
+                  <th class="py-2.5 px-gutter-md font-label text-label-md text-[#0B2D65] text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#087BFF]/15">
+                <tr class="hover:bg-[#FFFFFF]/60">
+                  <td class="py-3 px-gutter-md font-body text-body-md text-[#07152F]">24 Apr 2025, 10:30 AM</td>
+                  <td class="py-3 px-gutter-md font-mono text-mono-md text-[#002E92]">https://india.gov.in</td>
+                  <td class="py-3 px-gutter-md font-title text-title-md text-[#07152F]">76% → 94%</td>
+                  <td class="py-3 px-gutter-md"><span data-design-text-token="label-sm" class="px-gutter-sm py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Verified</span></td>
+                  <td class="py-3 px-gutter-md text-right">
+                    <button type="button" onclick="showToast(&#39;Viewing india.gov.in PDF report.&#39;)" aria-label="View report" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#DCE1FF] text-[#002E92] hover:bg-[#087BFF] hover:text-[#FFFFFF]"><span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span></button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-[#FFFFFF]/60">
+                  <td class="py-3 px-gutter-md font-body text-body-md text-[#07152F]">22 Apr 2025, 02:15 PM</td>
+                  <td class="py-3 px-gutter-md font-mono text-mono-md text-[#002E92]">https://digitalindia.gov.in</td>
+                  <td class="py-3 px-gutter-md font-title text-title-md text-[#07152F]">71% → 87%</td>
+                  <td class="py-3 px-gutter-md"><span data-design-text-token="label-sm" class="px-gutter-sm py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Pending Re-scan</span></td>
+                  <td class="py-3 px-gutter-md text-right">
+                    <button type="button" onclick="showToast(&#39;Viewing digitalindia.gov.in PDF report.&#39;)" aria-label="View report" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#DCE1FF] text-[#002E92] hover:bg-[#087BFF] hover:text-[#FFFFFF]"><span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span></button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-[#FFFFFF]/60">
+                  <td class="py-3 px-gutter-md font-body text-body-md text-[#07152F]">20 Apr 2025, 11:50 AM</td>
+                  <td class="py-3 px-gutter-md font-mono text-mono-md text-[#002E92]">https://mygov.in</td>
+                  <td class="py-3 px-gutter-md font-title text-title-md text-[#07152F]">82% → 96%</td>
+                  <td class="py-3 px-gutter-md"><span data-design-text-token="label-sm" class="px-gutter-sm py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Verified</span></td>
+                  <td class="py-3 px-gutter-md text-right">
+                    <button type="button" onclick="showToast(&#39;Viewing mygov.in PDF report.&#39;)" aria-label="View report" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#DCE1FF] text-[#002E92] hover:bg-[#087BFF] hover:text-[#FFFFFF]"><span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span></button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="app-toast-reports-verification" class="hidden fixed bottom-6 right-6 z-50 px-gutter-lg py-3 rounded-xl nexa-navy-panel text-[#FFFFFF] font-label text-label-md"></div>
+</section>
+  <div id="global-toast" class="hidden fixed bottom-6 right-6 z-50 px-5 py-3 rounded-xl bg-light-inverse-surface text-light-inverse-on-surface text-body-md font-medium shadow-xl border border-accent-cyan/40"></div>
+  <script>
+// --- dashboard ---
+function showToast(msg) {
+      const t = document.getElementById('app-toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 3000);
+    }
+    function nexaNavigate(url) {
+      document.body.style.transition = 'opacity 180ms ease';
+      document.body.style.opacity = '0';
+      setTimeout(() => { window.location.href = url; }, 180);
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('a[href$=".html"]').forEach(link => {
+        link.addEventListener('click', (e) => {
+          const href = link.getAttribute('href');
+          if (!href) return;
+          e.preventDefault();
+          nexaNavigate(href);
+        });
+      });
+      document.querySelectorAll('input[type="search"]').forEach(inp => {
+        inp.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' && inp.value.trim()) nexaGo('website-scanner');
+        });
+      });
+    });
+// --- website-scanner ---
+function showToast(msg) {
+      const t = document.getElementById('app-toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 3000);
+    }
+    function switchMode(mode, btn) {
+      document.querySelectorAll('.scan-mode-tab').forEach(t => {
+        t.setAttribute('aria-selected', 'false');
+        t.classList.remove('border-[#00D4FF]', 'text-[#FFFFFF]');
+        t.classList.add('border-transparent', 'text-[#EAF3FF]/80');
+      });
+      btn.setAttribute('aria-selected', 'true');
+      btn.classList.remove('border-transparent', 'text-[#EAF3FF]/80');
+      btn.classList.add('border-[#00D4FF]', 'text-[#FFFFFF]');
+      document.getElementById('mode-url').classList.toggle('hidden', mode !== 'url');
+      document.getElementById('mode-upload').classList.toggle('hidden', mode !== 'upload');
+    }
+    function runScan() {
+      const bar = document.getElementById('scan-progress-bar');
+      const txt = document.getElementById('scan-status-text');
+      const pct = document.getElementById('scan-pct-text');
+      bar.style.width = '35%';
+      pct.textContent = '35%';
+      txt.textContent = 'Running GIGW 3.0 & Accessibility Engines...';
+      setTimeout(() => {
+        bar.style.width = '100%';
+        pct.textContent = '100%';
+        txt.textContent = 'Assessment Complete — 5 / 5 Diagnostic Engines Verified';
+        showToast('Assessment complete for ' + (document.getElementById('assess-url').value || 'uploaded bundle'));
+      }, 450);
+    }
+    function filterSeverity(sev, btn) {
+      document.querySelectorAll('.sev-btn').forEach(b => {
+        b.classList.remove('nexa-btn-glow', 'text-[#FFFFFF]');
+      });
+      if (btn) btn.classList.add('nexa-btn-glow', 'text-[#FFFFFF]');
+      document.querySelectorAll('.issue-row').forEach(r => {
+        r.classList.toggle('hidden', sev !== 'all' && r.dataset.sev !== sev);
+      });
+    }
+    function nexaNavigate(url) {
+      document.body.style.transition = 'opacity 180ms ease';
+      document.body.style.opacity = '0';
+      setTimeout(() => { window.location.href = url; }, 180);
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('a[href$=".html"]').forEach(link => {
+        link.addEventListener('click', (e) => {
+          const href = link.getAttribute('href');
+          if (!href) return;
+          e.preventDefault();
+          nexaNavigate(href);
+        });
+      });
+      document.querySelectorAll('input[type="search"]').forEach(inp => {
+        inp.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' && inp.value.trim()) showToast('Filtering assessment results for "' + inp.value.trim() + '"');
+        });
+      });
+    });
+// --- ai-intelligence ---
+function showToast(msg) {
+      const t = document.getElementById('app-toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 3000);
+    }
+    function sendChat() {
+      const input = document.getElementById('ai-chat-input');
+      const log = document.getElementById('ai-chat-log');
+      if (!input || !input.value.trim()) return;
+      const q = document.createElement('div');
+      q.className = 'p-gutter-sm rounded-lg bg-[#07152F] text-[#FFFFFF] self-end border border-[#00D4FF]/40 font-body text-body-sm';
+      q.textContent = input.value.trim();
+      log.appendChild(q);
+      input.value = '';
+      const a = document.createElement('div');
+      a.className = 'p-gutter-sm rounded-lg bg-[#FFFFFF]/85 border border-[#087BFF]/25 text-[#07152F] font-body text-body-sm';
+      a.textContent = 'Gemini RAG: Recommended fix is ready in Auto-Fix Studio (GIGW 3.0 compliant).';
+      log.appendChild(a);
+    }
+    function nexaNavigate(url) {
+      document.body.style.transition = 'opacity 180ms ease';
+      document.body.style.opacity = '0';
+      setTimeout(() => { window.location.href = url; }, 180);
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      const chatInp = document.getElementById('ai-chat-input');
+      if (chatInp) {
+        chatInp.addEventListener('keydown', (e) => { if (e.key === 'Enter') sendChat(); });
+      }
+      document.querySelectorAll('a[href$=".html"]').forEach(link => {
+        link.addEventListener('click', (e) => {
+          const href = link.getAttribute('href');
+          if (!href) return;
+          e.preventDefault();
+          nexaNavigate(href);
+        });
+      });
+      document.querySelectorAll('input[type="search"]').forEach(inp => {
+        inp.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' && inp.value.trim()) nexaGo('website-scanner');
+        });
+      });
+    });
+// --- auto-fix-studio ---
+const fixes = [
+      { orig: '1  <img src="logo.png">', fixed: '1  <img src="logo.png"\n2       alt="Government Logo">', exp: 'Adding descriptive alt text ensures screen readers announce the official emblem (GIGW Clause 5.2.1).' },
+      { orig: '1  <html>', fixed: '1  <html lang="en">', exp: 'Declaring the document language lets screen readers and translation tools pronounce content accurately (GIGW 7.1).' },
+      { orig: '1  <button style="color:#94A3B8">', fixed: '1  <button class="bg-light-primary text-light-on-primary">', exp: 'Upgrading button contrast to >= 4.5:1 resolves WCAG 2.1 AA 1.4.3 readability failures.' }
+    ];
+    function selectFix(idx, btn) {
+      document.querySelectorAll('.fix-pill').forEach(p => {
+        p.classList.remove('nexa-btn-glow', 'text-[#FFFFFF]');
+        p.classList.add('bg-[#FFFFFF]/90', 'border', 'border-[#087BFF]/35', 'text-[#07152F]');
+      });
+      btn.classList.remove('bg-[#FFFFFF]/90', 'border', 'border-[#087BFF]/35', 'text-[#07152F]');
+      btn.classList.add('nexa-btn-glow', 'text-[#FFFFFF]');
+      document.getElementById('code-orig').textContent = fixes[idx].orig;
+      document.getElementById('code-fixed').textContent = fixes[idx].fixed;
+      document.getElementById('fix-explanation').lastElementChild.textContent = fixes[idx].exp;
+    }
+    function showToast(msg) {
+      const t = document.getElementById('app-toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 3000);
+    }
+    function nexaNavigate(url) {
+      document.body.style.transition = 'opacity 180ms ease';
+      document.body.style.opacity = '0';
+      setTimeout(() => { window.location.href = url; }, 180);
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('a[href$=".html"]').forEach(link => {
+        link.addEventListener('click', (e) => {
+          const href = link.getAttribute('href');
+          if (!href) return;
+          e.preventDefault();
+          nexaNavigate(href);
+        });
+      });
+      document.querySelectorAll('input[type="search"]').forEach(inp => {
+        inp.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' && inp.value.trim()) nexaGo('website-scanner');
+        });
+      });
+    });
+// --- citizen-experience-lab ---
+let currentZoom = 100;
+    function adjustZoom(delta) {
+      currentZoom = Math.min(150, Math.max(80, currentZoom + delta));
+      document.getElementById('zoom-pct-label').textContent = currentZoom + '%';
+      document.getElementById('preview-zoom-box').style.transform = 'scale(' + (currentZoom / 100) + ')';
+    }
+    function selectMode(modeLabel, insightText, card) {
+      document.querySelectorAll('.sim-card').forEach(c => {
+        c.classList.remove('nexa-sim-active');
+        c.classList.add('nexa-glass-card');
+      });
+      card.classList.remove('nexa-glass-card');
+      card.classList.add('nexa-sim-active');
+      document.getElementById('preview-title').textContent = 'Preview (' + modeLabel + ')';
+      document.getElementById('sim-insight').textContent = insightText;
+    }
+    function showToast(msg) {
+      const t = document.getElementById('app-toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 3000);
+    }
+    function nexaNavigate(url) {
+      document.body.style.transition = 'opacity 180ms ease';
+      document.body.style.opacity = '0';
+      setTimeout(() => { window.location.href = url; }, 180);
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('a[href$=".html"]').forEach(link => {
+        link.addEventListener('click', (e) => {
+          const href = link.getAttribute('href');
+          if (!href) return;
+          e.preventDefault();
+          nexaNavigate(href);
+        });
+      });
+      document.querySelectorAll('input[type="search"]').forEach(inp => {
+        inp.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' && inp.value.trim()) nexaGo('website-scanner');
+        });
+      });
+    });
+// --- reports-verification ---
+function showToast(msg) {
+      const t = document.getElementById('app-toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 3000);
+    }
+    function nexaNavigate(url) {
+      document.body.style.transition = 'opacity 180ms ease';
+      document.body.style.opacity = '0';
+      setTimeout(() => { window.location.href = url; }, 180);
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('a[href$=".html"]').forEach(link => {
+        link.addEventListener('click', (e) => {
+          const href = link.getAttribute('href');
+          if (!href) return;
+          e.preventDefault();
+          nexaNavigate(href);
+        });
+      });
+      document.querySelectorAll('input[type="search"]').forEach(inp => {
+        inp.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' && inp.value.trim()) nexaGo('website-scanner');
+        });
+      });
+    });
+
+let currentNexaPage = 'home';
+
+function nexaGo(targetKey) {
+  if (!targetKey) return;
+  const nextEl = document.getElementById('page-' + targetKey);
+  if (!nextEl) return;
+  closeDrawer(currentNexaPage); document.querySelectorAll('dialog[id^="mobile-nav-drawer-"]').forEach(d => { if (d.open) d.close(); });
+  document.body.style.transition = 'opacity 180ms ease';
+  document.body.style.opacity = '0.08';
+  setTimeout(() => {
+    document.querySelectorAll('.nexa-page').forEach(p => p.classList.add('hidden'));
+    nextEl.classList.remove('hidden');
+    currentNexaPage = targetKey;
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    document.body.style.opacity = '1';
+  }, 180);
+}
+
+function showToast(msg) {
+  const t = document.getElementById('app-toast-' + currentNexaPage) || document.getElementById('global-toast');
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.remove('hidden');
+  clearTimeout(window._nexaToastTimer);
+  window._nexaToastTimer = setTimeout(() => t.classList.add('hidden'), 3000);
+}
+
+function openDrawer(pageKey) {
+  const k = pageKey || currentNexaPage;
+  const d = document.getElementById('nexagov-drawer-' + k);
+  const b = document.getElementById('drawer-backdrop-' + k);
+  const btn = document.getElementById('drawer-toggle-btn-' + k);
+  if (d) d.classList.remove('-translate-x-full');
+  if (b) b.classList.remove('hidden');
+  if (btn) btn.setAttribute('aria-expanded', 'true');
+}
+
+function closeDrawer(pageKey) {
+  const k = pageKey || currentNexaPage;
+  const d = document.getElementById('nexagov-drawer-' + k);
+  const b = document.getElementById('drawer-backdrop-' + k);
+  const btn = document.getElementById('drawer-toggle-btn-' + k);
+  if (d) d.classList.add('-translate-x-full');
+  if (b) b.classList.add('hidden');
+  if (btn) btn.setAttribute('aria-expanded', 'false');
+}
+
+function launchNexagovIntro(targetKey, label) {
+  const dest = targetKey || 'dashboard';
+  const overlay = document.getElementById('netflix-intro-overlay');
+  const logoStage = document.getElementById('netflix-logo-stage');
+  const wordmark = document.getElementById('netflix-wordmark');
+  const enterLink = document.getElementById('netflix-enter-link');
+  const enterLabel = document.getElementById('netflix-enter-label');
+  if (enterLink) {
+    enterLink.setAttribute('href', '#' + dest);
+    enterLink.onclick = function(e) {
+      e.preventDefault();
+      overlay.classList.add('hidden');
+      overlay.style.opacity = '1';
+      nexaGo(dest);
+    };
+  }
+  if (enterLabel && label) enterLabel.textContent = label;
+  overlay.style.opacity = '1';
+  overlay.classList.remove('hidden');
+  logoStage.classList.remove('animate-netflix-logo');
+  wordmark.classList.remove('animate-netflix-text');
+  void logoStage.offsetWidth;
+  logoStage.classList.add('animate-netflix-logo');
+  wordmark.classList.add('animate-netflix-text');
+  setTimeout(() => {
+    overlay.style.transition = 'opacity 220ms ease';
+    overlay.style.opacity = '0';
+    setTimeout(() => {
+      overlay.classList.add('hidden');
+      overlay.style.opacity = '1';
+      nexaGo(dest);
+    }, 220);
+  }, 1350);
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeDrawer(currentNexaPage); document.querySelectorAll('dialog[id^="mobile-nav-drawer-"]').forEach(d => { if (d.open) d.close(); });
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('[id^="main-search-"]').forEach(search => {
+    search.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const q = search.value.trim();
+        showToast(q ? 'Searching NEXAGOV for "' + q + '"…' : 'Enter a ministry, domain, or guideline to search.');
+      }
+    });
+  });
+});
+
+  </script>
+
+
+</body></html>
