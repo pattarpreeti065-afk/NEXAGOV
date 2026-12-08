@@ -38,6 +38,8 @@ interface BackendDashboardOverview {
   average_automated_score: number | null;
   total_passed_checks: number;
   total_failed_checks: number;
+  critical_findings_count?: number;
+  high_findings_count?: number;
   total_manual_required: number;
   verifications_count: number;
   verified_resolved_count?: number;
@@ -341,7 +343,10 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
               {loading ? '…' : effectiveFailed}
             </span>
             <span className="font-label text-[11px] leading-4 text-light-error">
-              {overview?.total_manual_required ?? 0} manual • {overview?.ai_analyses_count ?? 0} AI explained / {overview?.approved_patches_count ?? 0} patched
+              {overview?.critical_findings_count ?? 0} critical • {overview?.high_findings_count ?? 0} high
+            </span>
+            <span className="font-label text-[11px] leading-4 text-[#0B2D65]">
+              {overview?.total_manual_required ?? 0} manual • {overview?.ai_analyses_count ?? 0} AI / {overview?.approved_patches_count ?? 0} patched
             </span>
           </div>
         </button>

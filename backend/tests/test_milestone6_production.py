@@ -28,8 +28,10 @@ from app.services.audit_fetcher import (  # noqa: E402
     validate_and_resolve_url,
 )
 from app.services.autofix_service import (  # noqa: E402
+    AutoFixSafeguardError,
     decide_patch_approval_sqlite,
     generate_autofix_sqlite,
+    revalidate_patch_sqlite,
 )
 from app.services.prioritization_service import (  # noqa: E402
     compute_and_persist_priorities_sqlite,
@@ -255,15 +257,108 @@ class Milestone6ProductionTests(unittest.TestCase):
         self.assertIn("5.2.38", screen_reader["clauses_checked"])
         self.assertNotIn("95% Citizen Usability Score", json.dumps(lab))
 
-        # Dashboard overview real check
+        # Dashboard overview real check (including critical & high finding counts)
         overview = get_dashboard_overview_sqlite(self.db_path)
         self.assertEqual(overview["assessments_count"], 1)
         self.assertEqual(overview["websites_scanned_count"], 1)
+        self.assertGreater(overview["critical_findings_count"] + overview["high_findings_count"], 0)
+        self.assertGreater(overview["critical_findings_count"], 0)
         self.assertEqual(overview["ai_analyses_count"], 0)
         self.assertEqual(overview["approved_patches_count"], 0)
         self.assertEqual(overview["verified_resolved_count"], 0)
         self.assertGreater(len(overview["chapter_breakdown"]), 0)
         self.assertGreater(len(overview["language_checks"]), 0)
+
+        # Complete 12-step workflow delta: prioritize -> AI analyze -> reject + approve -> validate -> verify -> PDF -> dashboard
+        compute_and_persist_priorities_sqlite(self.db_path, scan_id)
+        lang_f = next(f for f in scan["findings"] if f["gigw_clause_code"] == "5.2.38")
+        img_f = next(f for f in scan["findings"] if f["gigw_clause_code"] == "5.2.1")
+
+        analyze_assessment_sqlite(
+            self.db_path,
+            scan_id,
+            finding_ids=[lang_f["id"]],
+            max_findings=1,
+            gemini_caller=lambda _s, _p, _sch=None: json.dumps(
+                {
+                    "plain_language_explanation": "Missing lang attribute.",
+                    "why_this_matters": "Screen readers need document language.",
+                    "who_is_affected": "Visually impaired citizens.",
+                    "recommended_correction": 'Add lang="en".',
+                    "manual_verification_note": "Check regional scripts.",
+                }
+            ),
+        )
+
+        # Unsafe script injection must be rejected by Auto-Fix safeguard
+        with self.assertRaises(AutoFixSafeguardError):
+            generate_autofix_sqlite(
+                self.db_path,
+                scan_id,
+                lang_f["id"],
+                target_snippet_override="<html>",
+                gemini_caller=lambda _p, _s, _sch: json.dumps(
+                    {
+                        "patched_snippet": '<html lang="en"><script>alert(1)</script>',
+                        "explanation": "Unsafe patch.",
+                        "expected_improvement": "Should be blocked.",
+                        "summary_points": ["Blocked"],
+                    }
+                ),
+            )
+
+        # Reject one patch, approve + validate another
+        rejected_patch = generate_autofix_sqlite(
+            self.db_path,
+            scan_id,
+            img_f["id"],
+            target_snippet_override='<img src="/logo.png" />',
+            gemini_caller=lambda _p, _s, _sch: json.dumps(
+                {
+                    "patched_snippet": '<img src="/logo.png" alt="Portal Logo" />',
+                    "explanation": "Added alt text.",
+                    "expected_improvement": "Screen reader label.",
+                    "summary_points": ["Added alt text"],
+                }
+            ),
+        )
+        decide_patch_approval_sqlite(self.db_path, rejected_patch["patch_id"], decision="reject")
+
+        approved_patch = generate_autofix_sqlite(
+            self.db_path,
+            scan_id,
+            lang_f["id"],
+            target_snippet_override="<html>",
+            gemini_caller=lambda _p, _s, _sch: json.dumps(
+                {
+                    "patched_snippet": '<html lang="en">',
+                    "explanation": "Added lang='en'.",
+                    "expected_improvement": "Accessible root lang.",
+                    "summary_points": ["Added lang='en'"],
+                }
+            ),
+        )
+        revalidated = revalidate_patch_sqlite(self.db_path, approved_patch["patch_id"])
+        self.assertEqual(revalidated["validation_status"], "fix_validated")
+        decide_patch_approval_sqlite(self.db_path, approved_patch["patch_id"], decision="approve")
+
+        ver = run_verification_sqlite(self.db_path, scan_id)
+        self.assertGreaterEqual(ver["resolved_count"], 1)
+        self.assertEqual(ver["regressions_count"], 0)
+
+        pdf_out = generate_assessment_pdf_bytes(
+            assemble_pdf_report_data_sqlite(
+                self.db_path, scan_id, verification_id=ver["verification_id"]
+            )
+        )
+        self.assertTrue(pdf_out.startswith(b"%PDF-1."))
+
+        overview_after = get_dashboard_overview_sqlite(self.db_path)
+        self.assertEqual(overview_after["assessments_count"], 1)
+        self.assertEqual(overview_after["ai_analyses_count"], 1)
+        self.assertEqual(overview_after["approved_patches_count"], 1)
+        self.assertEqual(overview_after["verified_resolved_count"], ver["resolved_count"])
+        self.assertEqual(overview_after["verifications_count"], 1)
 
     def test_ssrf_redirect_and_secret_leakage_protection(self) -> None:
         # 1. Direct SSRF targets must be rejected

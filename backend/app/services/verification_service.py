@@ -1436,6 +1436,8 @@ def _compute_overview_from_rows(
     latest_scan_findings: List[Dict[str, Any]],
     approved_patches_count: int,
     ai_analyses_count: int,
+    critical_findings_count: int = 0,
+    high_findings_count: int = 0,
 ) -> Dict[str, Any]:
     url_scans = [s for s in scans if s.get("source_type") != "remediated_html"]
     unique_websites = {s.get("target_url") for s in url_scans if s.get("target_url")}
@@ -1484,6 +1486,8 @@ def _compute_overview_from_rows(
         "average_automated_score": avg_score,
         "total_passed_checks": total_passed,
         "total_failed_checks": total_failed,
+        "critical_findings_count": critical_findings_count,
+        "high_findings_count": high_findings_count,
         "total_manual_required": total_manual,
         "verifications_count": len(verifications),
         "verified_resolved_count": verified_resolved_count,
@@ -1555,12 +1559,28 @@ def get_dashboard_overview_sqlite(db_path: str | Path) -> Dict[str, Any]:
             if _table_exists("finding_ai_analyses")
             else 0
         )
+        sev_counts = {"critical": 0, "high": 0}
+        if primary_scans and _table_exists("scan_findings"):
+            for r in conn.execute(
+                """
+                SELECT LOWER(sf.severity) AS sev, COUNT(*) AS cnt
+                FROM scan_findings sf
+                JOIN scan_runs sr ON sr.id = sf.scan_id
+                WHERE sr.source_type != 'remediated_html'
+                  AND sf.check_outcome = 'failed'
+                  AND LOWER(sf.severity) IN ('critical', 'high')
+                GROUP BY LOWER(sf.severity)
+                """
+            ).fetchall():
+                sev_counts[r["sev"]] = int(r["cnt"])
         return _compute_overview_from_rows(
             scans=scan_rows,
             verifications=ver_rows,
             latest_scan_findings=latest_findings,
             approved_patches_count=int(approved_cnt),
             ai_analyses_count=int(ai_cnt),
+            critical_findings_count=sev_counts["critical"],
+            high_findings_count=sev_counts["high"],
         )
     finally:
         conn.close()
@@ -1589,6 +1609,7 @@ def get_dashboard_overview_sqlmodel(session: Session) -> Dict[str, Any]:
     ver_dicts = [_row_to_verification_dict(v) for v in verifications]
 
     primary_scans = [s for s in scans if s.source_type != "remediated_html"]
+    primary_ids = {s.id for s in primary_scans}
     latest_findings: List[Dict[str, Any]] = []
     if primary_scans:
         f_rows = list(
@@ -1606,6 +1627,25 @@ def get_dashboard_overview_sqlmodel(session: Session) -> Dict[str, Any]:
             for f in f_rows
         ]
 
+    critical_cnt = 0
+    high_cnt = 0
+    if primary_ids:
+        failed_rows = list(
+            session.exec(
+                select(ScanFinding).where(ScanFinding.check_outcome == "failed")
+            ).all()
+        )
+        for f in failed_rows:
+            if f.scan_id not in primary_ids:
+                continue
+            sev_val = (
+                f.severity.value if hasattr(f.severity, "value") else str(f.severity)
+            ).lower()
+            if sev_val == "critical":
+                critical_cnt += 1
+            elif sev_val == "high":
+                high_cnt += 1
+
     approved_cnt = len(
         list(
             session.exec(
@@ -1621,6 +1661,8 @@ def get_dashboard_overview_sqlmodel(session: Session) -> Dict[str, Any]:
         latest_scan_findings=latest_findings,
         approved_patches_count=approved_cnt,
         ai_analyses_count=ai_cnt,
+        critical_findings_count=critical_cnt,
+        high_findings_count=high_cnt,
     )
 
 

@@ -119,6 +119,8 @@ class DashboardOverviewResponse(BaseModel):
     average_automated_score: Optional[float] = None
     total_passed_checks: int
     total_failed_checks: int
+    critical_findings_count: int = 0
+    high_findings_count: int = 0
     total_manual_required: int
     verifications_count: int
     verified_resolved_count: int = 0

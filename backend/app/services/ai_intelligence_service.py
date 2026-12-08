@@ -181,7 +181,7 @@ def call_gemini_text(
     # Pure-stdlib HTTP REST call to Gemini v1beta generateContent (used when SDK isn't installed)
     endpoint = (
         f"https://generativelanguage.googleapis.com/v1beta/models/"
-        f"{urllib.parse.quote(resolved_model)}:generateContent?key={urllib.parse.quote(resolved_key)}"
+        f"{urllib.parse.quote(resolved_model)}:generateContent"
     )
     payload: Dict[str, Any] = {
         "systemInstruction": {"parts": [{"text": system_instruction}]},
@@ -199,6 +199,7 @@ def call_gemini_text(
         method="POST",
         headers={
             "Content-Type": "application/json",
+            "x-goog-api-key": resolved_key,
             "User-Agent": "aistudio-build",
         },
     )

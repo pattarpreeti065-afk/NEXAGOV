@@ -1,5 +1,6 @@
 import { GoogleGenAI } from '@google/genai';
 import dotenv from 'dotenv';
+import dns from 'dns/promises';
 import express from 'express';
 import net from 'net';
 import path from 'path';
@@ -12,7 +13,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
-app.use(express.json({ limit: '1mb' }));
+app.use(express.json({ limit: '2mb' }));
 
 const PORT = 3000;
 
@@ -36,6 +37,10 @@ async function proxyToFastApi(
 ): Promise<void> {
   const baseUrl = getFastApiBaseUrl();
   const targetUrl = new URL(targetPath, baseUrl);
+  if (targetUrl.origin !== baseUrl) {
+    res.status(400).json({ error: 'Invalid upstream proxy path.' });
+    return;
+  }
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 35000);
 
@@ -71,34 +76,62 @@ async function proxyToFastApi(
   }
 }
 
-function isPrivateOrBlockedHost(hostname: string): boolean {
-  const lower = hostname.toLowerCase();
+function isDisallowedIpAddress(rawIp: string): boolean {
+  let ip = rawIp.toLowerCase().trim();
+  if (ip.startsWith('::ffff:')) {
+    ip = ip.slice(7);
+  }
+  if (!net.isIP(ip)) return false;
+
+  const parts = ip.split('.').map(Number);
+  if (parts.length === 4) {
+    if (
+      parts[0] === 127 ||
+      parts[0] === 10 ||
+      parts[0] === 0 ||
+      (parts[0] === 169 && parts[1] === 254) ||
+      (parts[0] === 172 && parts[1] >= 16 && parts[1] <= 31) ||
+      (parts[0] === 192 && parts[1] === 168) ||
+      (parts[0] === 100 && parts[1] >= 64 && parts[1] <= 127)
+    ) {
+      return true;
+    }
+    return false;
+  }
+
+  return (
+    ip === '::' ||
+    ip === '::1' ||
+    ip.startsWith('fe80:') ||
+    ip.startsWith('fc') ||
+    ip.startsWith('fd')
+  );
+}
+
+async function isPrivateOrBlockedHost(hostname: string): Promise<boolean> {
+  const lower = hostname.toLowerCase().replace(/\.$/, '');
   if (
     lower === 'localhost' ||
     lower.endsWith('.localhost') ||
     lower.endsWith('.local') ||
-    lower === 'metadata.google.internal'
+    lower.endsWith('.internal') ||
+    lower === 'metadata.google.internal' ||
+    lower === 'metadata'
   ) {
     return true;
   }
 
   if (net.isIP(lower)) {
-    const parts = lower.split('.').map(Number);
-    if (parts.length === 4) {
-      if (
-        parts[0] === 127 ||
-        parts[0] === 10 ||
-        parts[0] === 0 ||
-        (parts[0] === 169 && parts[1] === 254) ||
-        (parts[0] === 172 && parts[1] >= 16 && parts[1] <= 31) ||
-        (parts[0] === 192 && parts[1] === 168)
-      ) {
-        return true;
-      }
-    }
-    if (lower === '::1' || lower.startsWith('fe80:') || lower.startsWith('fc') || lower.startsWith('fd')) {
+    return isDisallowedIpAddress(lower);
+  }
+
+  try {
+    const resolved = await dns.lookup(lower, { all: true });
+    if (resolved.some((entry) => isDisallowedIpAddress(entry.address))) {
       return true;
     }
+  } catch {
+    return false;
   }
 
   return false;
@@ -225,7 +258,7 @@ app.post('/api/scan', async (req, res) => {
     return;
   }
 
-  if (isPrivateOrBlockedHost(parsed.hostname)) {
+  if (await isPrivateOrBlockedHost(parsed.hostname)) {
     res.status(400).json({ error: 'Scanning internal or private addresses is not permitted.' });
     return;
   }

@@ -341,8 +341,17 @@ export const AutoFixStudioScreen: React.FC<AutoFixStudioScreenProps> = ({
           onShowToast('Corrected HTML package downloaded (live site untouched)!');
           return;
         }
+        if (res.status !== 503) {
+          const errData = (await res.json().catch(() => ({}))) as { detail?: string };
+          const msg = errData.detail || `Unable to export corrected HTML (${res.status}).`;
+          setErrorMsg(msg);
+          onShowToast(msg);
+          return;
+        }
       } catch {
-        // Fall through to local preview export if offline
+        setErrorMsg('Network error exporting corrected HTML from backend.');
+        onShowToast('Network error exporting corrected HTML.');
+        return;
       }
     }
 

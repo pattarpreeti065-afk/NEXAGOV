@@ -65,6 +65,35 @@ interface BackendAssessmentSummary {
   created_at: string;
 }
 
+interface BackendAssessmentFindingDetail {
+  finding_id: string;
+  gigw_clause_code: string | null;
+  clause_citation: string;
+  title: string;
+  category: string;
+  check_outcome: string;
+  severity: string;
+  check_classification: string;
+  evidence?: string | null;
+  suggested_remediation: string;
+  limitations: string;
+}
+
+interface BackendAssessmentDetail {
+  scan_id: string;
+  target_url: string;
+  certification_notice: string;
+  created_at: string;
+  summary: {
+    automated_score: number | null;
+    checks_passed_count: number;
+    checks_failed_count: number;
+    checks_manual_required_count: number;
+    checks_not_tested_count: number;
+  };
+  findings: BackendAssessmentFindingDetail[];
+}
+
 interface ReportsVerificationScreenProps {
   activeScanId?: string;
   overallScore: number;
@@ -105,10 +134,16 @@ export const ReportsVerificationScreen: React.FC<ReportsVerificationScreenProps>
   const [selectedVerification, setSelectedVerification] = useState<BackendVerificationRun | null>(
     null
   );
+  const [selectedAssessmentDetail, setSelectedAssessmentDetail] =
+    useState<BackendAssessmentDetail | null>(null);
+  const [assessmentTab, setAssessmentTab] = useState<
+    'failed' | 'passed' | 'manual' | 'not_tested'
+  >('failed');
   const [modalTab, setModalTab] = useState<
     'regressions' | 'resolved' | 'unresolved' | 'manual' | 'not_tested'
   >('resolved');
   const [loading, setLoading] = useState<boolean>(true);
+  const [loadingDetail, setLoadingDetail] = useState<boolean>(false);
   const [runningVerify, setRunningVerify] = useState<boolean>(false);
   const [downloadingPdf, setDownloadingPdf] = useState<boolean>(false);
   const [attestingClause, setAttestingClause] = useState<string>('');
@@ -196,6 +231,7 @@ export const ReportsVerificationScreen: React.FC<ReportsVerificationScreenProps>
   };
 
   const handleInspectVerification = async (v: BackendVerificationRun) => {
+    setSelectedAssessmentDetail(null);
     setSelectedVerification(v);
     setModalTab(v.regressions_count > 0 ? 'regressions' : 'resolved');
     try {
@@ -206,6 +242,27 @@ export const ReportsVerificationScreen: React.FC<ReportsVerificationScreenProps>
       }
     } catch {
       // Retain list payload if detail refresh fails
+    }
+  };
+
+  const handleInspectAssessment = async (scanId: string) => {
+    if (loadingDetail) return;
+    setLoadingDetail(true);
+    setSelectedVerification(null);
+    setErrorMsg('');
+    try {
+      const res = await fetch(`/api/v1/assessments/${encodeURIComponent(scanId)}`);
+      if (!res.ok) {
+        onShowToast('Failed to load assessment details.');
+        return;
+      }
+      const detail = (await res.json()) as BackendAssessmentDetail;
+      setSelectedAssessmentDetail(detail);
+      setAssessmentTab(detail.summary.checks_failed_count > 0 ? 'failed' : 'manual');
+    } catch {
+      onShowToast('Network error loading assessment details.');
+    } finally {
+      setLoadingDetail(false);
     }
   };
 
@@ -672,6 +729,17 @@ export const ReportsVerificationScreen: React.FC<ReportsVerificationScreenProps>
                       <td className="py-3 px-gutter-md text-right whitespace-nowrap">
                         <button
                           type="button"
+                          disabled={loadingDetail}
+                          onClick={() => void handleInspectAssessment(scan.scan_id)}
+                          aria-label={`Inspect assessment findings for ${scan.target_url}`}
+                          className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#DCE1FF] text-[#002E92] hover:bg-[#087BFF] hover:text-[#FFFFFF] transition-colors mr-1 disabled:opacity-60"
+                        >
+                          <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                            visibility
+                          </span>
+                        </button>
+                        <button
+                          type="button"
                           disabled={downloadingPdf}
                           onClick={() => void handleDownloadPdfReport(undefined, scan.scan_id)}
                           aria-label={`Download PDF report for ${scan.target_url}`}
@@ -887,6 +955,191 @@ export const ReportsVerificationScreen: React.FC<ReportsVerificationScreenProps>
                   <span>Download HTML Report</span>
                 </button>
               </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Individual Initial Assessment Inspection Modal */}
+      {selectedAssessmentDetail && (
+        <div
+          className="fixed inset-0 z-50 bg-[#07152F]/70 backdrop-blur-sm flex items-center justify-center p-gutter-md"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Assessment Findings for ${selectedAssessmentDetail.target_url}`}
+        >
+          <div className="nexa-glass-card rounded-xl max-w-3xl w-full p-gutter-lg flex flex-col gap-gutter-md bg-[#FFFFFF] max-h-[88vh] overflow-y-auto">
+            <div className="flex items-start justify-between gap-gutter-md border-b border-[#087BFF]/20 pb-gutter-sm">
+              <div className="flex flex-col">
+                <span className="font-label text-label-sm text-[#002E92]">
+                  Assessment #{selectedAssessmentDetail.scan_id.slice(0, 8).toUpperCase()} •{' '}
+                  {new Date(selectedAssessmentDetail.created_at).toLocaleString()}
+                </span>
+                <h3 className="font-headline text-title-lg text-[#07152F]">
+                  {selectedAssessmentDetail.target_url}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedAssessmentDetail(null)}
+                aria-label="Close assessment modal"
+                className="w-8 h-8 rounded-full bg-[#DCE1FF] text-[#002E92] flex items-center justify-center hover:bg-[#087BFF] hover:text-[#FFFFFF]"
+              >
+                <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                  close
+                </span>
+              </button>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+              <div className="p-gutter-sm rounded-lg bg-[#FFFFFF] border border-[#087BFF]/20">
+                <span className="font-label text-label-sm text-[#0B2D65] block">
+                  Automated Score
+                </span>
+                <span className="font-headline text-title-lg text-[#002E92] tabular-nums">
+                  {selectedAssessmentDetail.summary.automated_score ?? '—'}%
+                </span>
+              </div>
+              <div className="p-gutter-sm rounded-lg bg-[#FFFFFF] border border-[#087BFF]/20">
+                <span className="font-label text-label-sm text-[#0B2D65] block">Failed</span>
+                <span className="font-headline text-title-lg text-light-error tabular-nums">
+                  {selectedAssessmentDetail.summary.checks_failed_count}
+                </span>
+              </div>
+              <div className="p-gutter-sm rounded-lg bg-[#FFFFFF] border border-[#087BFF]/20">
+                <span className="font-label text-label-sm text-[#0B2D65] block">Passed</span>
+                <span className="font-headline text-title-lg text-success tabular-nums">
+                  {selectedAssessmentDetail.summary.checks_passed_count}
+                </span>
+              </div>
+              <div className="p-gutter-sm rounded-lg bg-[#FFFFFF] border border-[#087BFF]/20">
+                <span className="font-label text-label-sm text-[#0B2D65] block">
+                  Manual / Not Tested
+                </span>
+                <span className="font-headline text-title-lg text-warning tabular-nums">
+                  {selectedAssessmentDetail.summary.checks_manual_required_count +
+                    selectedAssessmentDetail.summary.checks_not_tested_count}
+                </span>
+              </div>
+            </div>
+
+            <div className="rounded-lg bg-warning-container/60 border border-warning/35 p-gutter-sm text-[12px] text-[#07152F]">
+              <strong>Scope &amp; Non-Certification Notice:</strong>{' '}
+              {selectedAssessmentDetail.certification_notice}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-gutter-xs">
+              {(
+                [
+                  ['failed', `Failed (${selectedAssessmentDetail.summary.checks_failed_count})`],
+                  ['passed', `Passed (${selectedAssessmentDetail.summary.checks_passed_count})`],
+                  [
+                    'manual',
+                    `Manual Review (${selectedAssessmentDetail.summary.checks_manual_required_count})`,
+                  ],
+                  [
+                    'not_tested',
+                    `Not Tested (${selectedAssessmentDetail.summary.checks_not_tested_count})`,
+                  ],
+                ] as const
+              ).map(([tabKey, label]) => (
+                <button
+                  key={tabKey}
+                  type="button"
+                  onClick={() => setAssessmentTab(tabKey)}
+                  className={`px-3 py-1 rounded-full font-label text-label-sm transition-colors ${
+                    assessmentTab === tabKey
+                      ? 'bg-[#07152F] text-[#FFFFFF]'
+                      : 'bg-[#EEF2FF] text-[#002E92] hover:bg-[#DCE1FF]'
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+
+            <div className="flex flex-col gap-gutter-xs max-h-60 overflow-y-auto pr-1">
+              {(() => {
+                const outcomeMap = {
+                  failed: 'failed',
+                  passed: 'passed',
+                  manual: 'manual_verification_required',
+                  not_tested: 'not_tested',
+                } as const;
+                const filtered = selectedAssessmentDetail.findings.filter(
+                  (f) => f.check_outcome === outcomeMap[assessmentTab]
+                );
+                if (filtered.length === 0) {
+                  return (
+                    <p className="font-body text-body-sm text-[#515C89] py-2">
+                      No findings in this category.
+                    </p>
+                  );
+                }
+                return filtered.map((f) => (
+                  <div
+                    key={f.finding_id}
+                    className="p-gutter-sm rounded-lg border border-[#087BFF]/20 bg-[#F8FAFF] flex flex-col gap-1"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-label text-label-sm text-[#002E92]">
+                        {f.clause_citation} — {f.title}
+                      </span>
+                      <span className="font-mono text-[11px] text-[#07152F]">
+                        {f.severity.toUpperCase()} • {f.check_classification}
+                      </span>
+                    </div>
+                    {f.evidence && (
+                      <p className="font-body text-[12px] text-[#0B2D65]">
+                        <strong>Evidence:</strong> {f.evidence}
+                      </p>
+                    )}
+                    {f.limitations && (
+                      <p className="font-body text-[11px] text-[#515C89]">
+                        <strong>Scope / Boundary:</strong> {f.limitations}
+                      </p>
+                    )}
+                  </div>
+                ));
+              })()}
+            </div>
+
+            <div className="flex items-center justify-end gap-gutter-sm pt-gutter-xs border-t border-[#087BFF]/15">
+              <button
+                type="button"
+                onClick={() => setSelectedAssessmentDetail(null)}
+                className="px-gutter-md py-2 rounded-full bg-[#FFFFFF] border border-[#087BFF]/30 text-[#07152F] font-label text-label-md"
+              >
+                Close
+              </button>
+              <button
+                type="button"
+                disabled={downloadingPdf}
+                onClick={() =>
+                  void handleDownloadPdfReport(undefined, selectedAssessmentDetail.scan_id)
+                }
+                className="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-[#07152F] text-[#FFFFFF] font-label text-label-md hover:bg-[#0B2D65] disabled:opacity-60"
+              >
+                <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                  picture_as_pdf
+                </span>
+                <span>{downloadingPdf ? 'Generating...' : 'Download PDF Report'}</span>
+              </button>
+              <button
+                type="button"
+                disabled={runningVerify}
+                onClick={() => {
+                  const id = selectedAssessmentDetail.scan_id;
+                  setSelectedAssessmentDetail(null);
+                  void handleRunVerification(id);
+                }}
+                className="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full nexa-btn-glow text-[#FFFFFF] font-label text-label-md disabled:opacity-60"
+              >
+                <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                  fact_check
+                </span>
+                <span>Run Verification</span>
+              </button>
             </div>
           </div>
         </div>

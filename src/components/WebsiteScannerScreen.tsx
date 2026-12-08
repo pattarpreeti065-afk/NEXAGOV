@@ -438,6 +438,20 @@ export const WebsiteScannerScreen: React.FC<WebsiteScannerScreenProps> = ({
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    if (file.name.toLowerCase().endsWith('.zip')) {
+      setBackendError(
+        'ZIP archives must be extracted first; please upload your .html / .htm portal file directly for deterministic GIGW 3.0 auditing.'
+      );
+      onShowToast('Please upload an extracted .html or .htm file.');
+      e.target.value = '';
+      return;
+    }
+    if (file.size > 1024 * 1024) {
+      setBackendError('Uploaded HTML file exceeds the 1 MB single-page audit limit.');
+      onShowToast('HTML file exceeds 1 MB audit limit.');
+      e.target.value = '';
+      return;
+    }
     setUploadedFileName(file.name);
     const reader = new FileReader();
     reader.onload = () => {
