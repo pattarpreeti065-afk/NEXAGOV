@@ -1,8 +1,31 @@
+.aistudio/
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Databases and local data
+*.db
+*.sqlite
+*.sqlite3
+
+# Node
 node_modules/
 build/
 dist/
 coverage/
-.DS_Store
+
+# Logs and system files
 *.log
-.env*
-!.env.example
+.DS_Store
+# Local database files
+backend/data/*.db
+backend/data/*.sqlite
+backend/data/*.sqlite3
