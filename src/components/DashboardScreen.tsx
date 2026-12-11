@@ -109,7 +109,11 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
       setLoading(true);
       setBackendError('');
       try {
-        const res = await fetch('/api/v1/dashboard/overview');
+        const API_BASE_URL = 'https://nexagov-1.vercel.app';
+
+const res = await fetch(
+  'https://nexagov-1.vercel.app/api/v1/dashboard/overview'
+);
         if (!res.ok) {
           if (!cancelled) {
             setBackendError('Unable to retrieve dashboard telemetry from FastAPI backend.');
